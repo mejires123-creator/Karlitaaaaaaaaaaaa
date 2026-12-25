@@ -1,0 +1,170 @@
+{
+  "1": {
+    "type": "text",
+    "title": "Gracias por todo, Karla",
+    "subtitle": "Día 1 • Un mensaje de corazón ✨",
+    "message": "Quiero agradecerte de verdad por tu amistad, tu buena vibra y por estar siempre presente. Deseo de todo corazón que a ti y a toda tu familia les llegue muchísima fuerza, salud, paz y cosas bonitas en todo lo que se viene. ¡Nunca dejes de brillar!",
+    "media": ""
+  },
+  "2": {
+    "type": "voucher",
+    "title": "Válido por un Gloss ✨",
+    "subtitle": "Cupón canjeable #1",
+    "message": "Para que brilles aún más en tu día a día.....",
+    "media": ""
+  },
+  "3": {
+    "type": "youtube",
+    "title": "Merry Christmas 🎶",
+    "subtitle": "Música navideña para ti",
+    "message": "Una canción navideña para ponerte en modo festivo.",
+    "media": "https://www.youtube.com/watch?v=E8gmARGvPlI"
+  },
+  "4": {
+    "type": "tiktok",
+    "title": "Un TikTok para ti 🎵",
+    "subtitle": "Para sacarte una sonrisa",
+    "message": "Hoy toca sonreír: este día es para ti.",
+    "media": "https://www.tiktok.com/"
+  },
+  "5": {
+    "type": "voucher",
+    "title": "Válido por una salida a cafetería ☕",
+    "subtitle": "Cupón canjeable #2",
+    "message": "Tú eliges la cafetería que gustes, yo invito. Solo avísame cuándo tienes tiempo.",
+    "media": ""
+  },
+  "6": {
+    "type": "photo",
+    "title": "Una foto especial 📸",
+    "subtitle": "Un bonito recuerdo",
+    "message": "Siempre se agradece tener en la vida a personas tan genuinas y alegres como tú.",
+    "media": "foto.jpg"
+  },
+  "7": {
+    "type": "youtube",
+    "title": "Navidad al estilo BTS 💜🎄",
+    "subtitle": "Música especial para ti",
+    "message": "Canción navideña de BTS para disfrutar este diciembre.",
+    "media": "https://www.youtube.com/results?search_query=BTS+Christmas+song"
+  },
+  "8": {
+    "type": "text",
+    "title": "Dato curioso del día 🧠",
+    "subtitle": "Para que te sorprendas un poco",
+    "message": "Cuando te contagias de gripe, el virus altera temporalmente tu comportamiento y te vuelve socialmente más activo. Esto es una estrategia evolutiva del patógeno para lograr esparcirse a más huéspedes.",
+    "media": ""
+  },
+  "9": {
+    "type": "voucher",
+    "title": "Válido por helados 🍦",
+    "subtitle": "Cupón canjeable #3",
+    "message": "Un buen helado nunca falla. ¡Disfrútalo cuando gustes!",
+    "media": ""
+  },
+  "10": {
+    "type": "tiktok",
+    "title": "Otro TikTok especial 🎬",
+    "subtitle": "Dale play",
+    "message": "Hoy toca sonreír: este día es para ti.",
+    "media": "https://www.tiktok.com/"
+  },
+  "11": {
+    "type": "voucher",
+    "title": "Válido por mascarillas faciales 🧖‍♀️",
+    "subtitle": "Cupón canjeable #4",
+    "message": "Para un momento de relax y skincare bien merecido.",
+    "media": ""
+  },
+  "12": {
+    "type": "text",
+    "title": "¿Qué tal el regalo? 😆",
+    "subtitle": "Pregunta seria...",
+    "message": "Quiero saber si te está gustando el detallazo regalazo de buen calendario tardío de adviento 😆 planeado a última hora.",
+    "media": ""
+  },
+  "13": {
+    "type": "text",
+    "title": "Disfruta con los tuyos ❤️",
+    "subtitle": "Mensaje del día",
+    "message": "De verdad deseo que estés disfrutando mucho con tu familia en estos días.",
+    "media": ""
+  },
+  "14": {
+    "type": "text",
+    "title": "Cómo canjear tus vales 📲",
+    "subtitle": "Lee con atención",
+    "message": "No tengas pena en canjear los vales: tomas captura y me los mandas por WhatsApp, vale por vale (no de golpe 😆). El que más te llame la atención me lo mandas y yo lo cumplo.",
+    "media": ""
+  },
+  "15": {
+    "type": "voucher",
+    "title": "Válido por frutillas 🍓",
+    "subtitle": "Cupón canjeable #5",
+    "message": "Deliciosas frutillas para endulzar el día.",
+    "media": ""
+  },
+  "16": {
+    "type": "voucher",
+    "title": "Válido por photocards de BTS 💜",
+    "subtitle": "Cupón canjeable #6",
+    "message": "Para seguir sumando a tu colección.",
+    "media": ""
+  },
+  "17": {
+    "type": "voucher",
+    "title": "Válido por medias XD 🧦",
+    "subtitle": "Cupón canjeable #7",
+    "message": "Porque nunca sobran unas buenas medias… XD",
+    "media": ""
+  },
+  "18": {
+    "type": "text",
+    "title": "Cuídense mucho 💛",
+    "subtitle": "Un recordatorio importante",
+    "message": "Cuida mucho de ti, de tu hermana y de toda tu familia.",
+    "media": ""
+  },
+  "19": {
+    "type": "text",
+    "title": "Advertencia navideña 🍲",
+    "subtitle": "Consejo del día",
+    "message": "Recomiendo no abusar de la picana.",
+    "media": ""
+  },
+  "20": {
+    "type": "voucher",
+    "title": "Válido por galletas 🍪",
+    "subtitle": "Cupón canjeable #8",
+    "message": "Para disfrutar con un buen café o té.",
+    "media": ""
+  },
+  "21": {
+    "type": "voucher",
+    "title": "Un poderoso rímel 🖤",
+    "subtitle": "Cupón canjeable #9",
+    "message": "Válido por un poderoso rímel.",
+    "media": ""
+  },
+  "22": {
+    "type": "text",
+    "title": "Abrazo virtual 🫂",
+    "subtitle": "Conexión establecida",
+    "message": "Dame un abrazo por Bluetooth.",
+    "media": ""
+  },
+  "23": {
+    "type": "voucher",
+    "title": "Válido por más helados 🍧",
+    "subtitle": "Cupón canjeable #10",
+    "message": "Porque está grave el calor.",
+    "media": ""
+  },
+  "24": {
+    "type": "voucher",
+    "title": "¡Regalo Sorpresa! 😮😮😮😮",
+    "subtitle": "Gran final • 24 de diciembre",
+    "message": "Llegaste al día 24… prepárate para tu regalo sorpresa 😮😮😮😮",
+    "media": ""
+  }
+}
