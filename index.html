@@ -1,0 +1,2117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendario de Adviento de Karla ✨🎄</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts elegantes: Cormorant Garamond, Playfair Display y Quicksand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       PANTALLA DE BIENVENIDA: PUERTA ROJA TERCIOPELO 3D ULTRA-DETALLADA
+       ===================================================================== */
+    .door-aura {
+      position: absolute;
+      inset: -42px;
+      border-radius: 170px 170px 32px 32px;
+      background: radial-gradient(circle at 50% 46%, rgba(247, 201, 72, 0.58) 0%, rgba(196, 30, 58, 0.22) 44%, transparent 74%);
+      filter: blur(26px);
+      animation: auraPulse 3.6s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes auraPulse {
+      0%, 100% { transform: scale(0.95); opacity: 0.7; }
+      50% { transform: scale(1.09); opacity: 1; }
+    }
+
+    .door-scene {
+      position: relative;
+      perspective: 1500px;
+      z-index: 4;
+    }
+
+    /* Marco arquitectónico esculpido en marfil y latón */
+    .door-frame {
+      position: relative;
+      width: 262px;
+      height: 364px;
+      border-radius: 138px 138px 12px 12px;
+      background: #231105;
+      box-shadow:
+        /* Moldura interior en latón */
+        0 0 0 3px #a67614,
+        /* Moldura media marfil biselada */
+        0 0 0 13px #f6ecd7,
+        0 0 0 15px #fffaf0,
+        0 0 0 18px #b8871c,
+        /* Marco exterior esculpido */
+        0 0 0 22px #6b4908,
+        /* Sombra proyectada profunda */
+        0 32px 68px rgba(0, 0, 0, 0.68),
+        0 8px 24px rgba(0, 0, 0, 0.45),
+        inset 0 10px 28px rgba(0, 0, 0, 0.85);
+      cursor: pointer;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .door-frame:not(.is-open):hover {
+      animation: doorKnock 0.65s ease-in-out;
+    }
+
+    @keyframes doorKnock {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      20% { transform: scale(1.025) rotate(-1.3deg); }
+      40% { transform: scale(1.025) rotate(1.3deg); }
+      60% { transform: scale(1.015) rotate(-0.8deg); }
+      80% { transform: scale(1.015) rotate(0.8deg); }
+    }
+
+    /* Luz dorada volumétrica radiante interior */
+    .door-inner-glow {
+      position: absolute;
+      inset: 0;
+      border-radius: 126px 126px 8px 8px;
+      background: radial-gradient(circle at 50% 44%, #ffffff 0%, #fff6cc 28%, #f7c948 64%, #c48b11 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: inset 0 0 42px rgba(120, 65, 0, 0.55);
+      will-change: opacity, transform;
+    }
+
+    .door-light-rays {
+      position: absolute;
+      width: 280%;
+      height: 280%;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 255, 255, 0.62) 0deg 9deg,
+        rgba(255, 241, 184, 0.18) 9deg 15deg,
+        transparent 15deg 24deg
+      );
+      animation: spinRays 16s linear infinite, breatheRays 3.8s ease-in-out infinite;
+      opacity: 0.8;
+      will-change: transform, opacity;
+      transition: filter 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .door-frame.is-open .door-light-rays {
+      animation: spinRays 8.5s linear infinite, breatheRaysFast 1.8s ease-in-out infinite;
+      opacity: 1;
+      filter: brightness(1.32) saturate(1.15);
+    }
+
+    @keyframes spinRays {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes breatheRays {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.7; }
+      50% { transform: scale(1.08) rotate(180deg); opacity: 0.96; }
+    }
+
+    @keyframes breatheRaysFast {
+      0%, 100% { opacity: 0.88; }
+      50% { opacity: 1; }
+    }
+
+    /* Portal 3D exterior sin overflow:hidden para que la estrella sobresalga */
+    .door-portal-star-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      transform-style: preserve-3d;
+      z-index: 8;
+      overflow: visible;
+    }
+
+    .portal-star-pop {
+      position: relative;
+      width: 118px;
+      height: 118px;
+      opacity: 0;
+      transform: translate3d(0, 6px, 20px) scale(0.42) rotate(-18deg);
+      filter: drop-shadow(0 0 18px rgba(255, 241, 184, 0.95)) drop-shadow(0 0 42px rgba(247, 201, 72, 0.85));
+      transition:
+        transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.16s,
+        opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s,
+        filter 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.16s;
+      will-change: transform, opacity, filter;
+    }
+
+    .door-frame.is-open .portal-star-pop {
+      opacity: 1;
+      transform: translate3d(0, -10px, 145px) scale(1.52) rotate(0deg);
+      filter:
+        drop-shadow(0 0 26px rgba(255, 255, 255, 1))
+        drop-shadow(0 0 58px rgba(247, 201, 72, 0.95))
+        drop-shadow(0 18px 40px rgba(0, 0, 0, 0.32));
+      animation: starSurgeFloat 2.4s ease-in-out 1.15s infinite;
+    }
+
+    @keyframes starSurgeFloat {
+      0%, 100% { transform: translate3d(0, -10px, 145px) scale(1.52); }
+      50% { transform: translate3d(0, -20px, 165px) scale(1.62); }
+    }
+
+    /* Partículas orbitales que giran alrededor de la estrella */
+    .orbital-ring {
+      position: absolute;
+      inset: -18px;
+      border-radius: 50%;
+      animation: spinRays 7s linear infinite;
+      opacity: 0;
+      transition: opacity 0.6s ease 0.25s;
+      will-change: transform, opacity;
+    }
+
+    .door-frame.is-open .orbital-ring {
+      opacity: 1;
+    }
+
+    .orbital-dot {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #fffdf0;
+      box-shadow: 0 0 12px 3px #f7c948;
+    }
+
+    /* Destello suave de luz (bloom) al abrir la puerta */
+    .door-bloom-flash {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 48%, rgba(255, 252, 230, 0.95) 0%, rgba(247, 201, 72, 0.48) 38%, rgba(247, 201, 72, 0) 74%);
+      pointer-events: none;
+      z-index: 45;
+      opacity: 0;
+      transform: scale(0.75);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .door-bloom-flash.active {
+      opacity: 1;
+      transform: scale(1.25);
+    }
+
+    /* Hoja de la puerta 3D lacada rojo caoba con veta vertical */
+    .door-leaf {
+      position: absolute;
+      inset: 0;
+      border-radius: 126px 126px 8px 8px;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.025) 0px,
+          rgba(255, 255, 255, 0.025) 2px,
+          transparent 2px,
+          transparent 9px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.06) 0px,
+          transparent 3px,
+          transparent 14px
+        ),
+        linear-gradient(155deg, #c9223e 0%, #9b1228 46%, #610817 100%);
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow:
+        inset -10px 0 26px rgba(0, 0, 0, 0.48),
+        inset 10px 0 22px rgba(255, 190, 190, 0.14),
+        inset 0 10px 24px rgba(0, 0, 0, 0.32),
+        inset 0 -8px 20px rgba(0, 0, 0, 0.4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 22px;
+      z-index: 3;
+      overflow: hidden;
+      will-change: transform, box-shadow;
+    }
+
+    .door-light-rays {
+      position: absolute;
+      width: 260%;
+      height: 260%;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 255, 255, 0.52) 0deg 9deg,
+        transparent 9deg 24deg
+      );
+      animation: spinRays 18s linear infinite;
+      opacity: 0.78;
+    }
+
+    @keyframes spinRays {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Hoja de madera lacada rojo caoba con veta vertical */
+    .door-leaf {
+      position: absolute;
+      inset: 0;
+      border-radius: 126px 126px 8px 8px;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.025) 0px,
+          rgba(255, 255, 255, 0.025) 2px,
+          transparent 2px,
+          transparent 9px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.06) 0px,
+          transparent 3px,
+          transparent 14px
+        ),
+        linear-gradient(155deg, #c9223e 0%, #9b1228 46%, #610817 100%);
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transition: transform 1.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 1.28s ease;
+      box-shadow:
+        inset -10px 0 26px rgba(0, 0, 0, 0.48),
+        inset 10px 0 22px rgba(255, 190, 190, 0.14),
+        inset 0 10px 24px rgba(0, 0, 0, 0.32),
+        inset 0 -8px 20px rgba(0, 0, 0, 0.4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 22px;
+      z-index: 3;
+      overflow: hidden;
+    }
+
+    /* Sutil arco moldurado superior en la madera */
+    .door-arch-molding {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      border-radius: 112px 112px 6px 6px;
+      border: 2px solid rgba(247, 201, 72, 0.24);
+      box-shadow:
+        inset 0 2px 6px rgba(0, 0, 0, 0.42),
+        0 1px 0 rgba(255, 255, 255, 0.12);
+      pointer-events: none;
+    }
+
+    .door-frame.is-open .door-leaf {
+      transform: rotateY(-114deg) scaleX(0.98);
+      box-shadow: inset -18px 0 34px rgba(0, 0, 0, 0.62);
+    }
+
+    /* Paneles inferiores tallados en 3D con bisel y relieve */
+    .door-panels-row {
+      width: 78%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .door-panel-3d {
+      height: 118px;
+      border-radius: 8px;
+      background: linear-gradient(145deg, #6d0a1a 0%, #8f1024 48%, #540613 100%);
+      border: 2px solid rgba(247, 201, 72, 0.22);
+      box-shadow:
+        inset 4px 4px 10px rgba(0, 0, 0, 0.58),
+        inset -2px -2px 6px rgba(255, 160, 160, 0.12),
+        0 2px 0 rgba(255, 255, 255, 0.1);
+      position: relative;
+    }
+
+    .door-panel-3d::after {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border-radius: 4px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.24));
+      box-shadow:
+        inset -2px -2px 5px rgba(0, 0, 0, 0.45),
+        inset 2px 2px 4px rgba(255, 200, 200, 0.12);
+    }
+
+    /* Estrella 3D facetada central sobre los paneles */
+    .door-center-star-wrap {
+      position: relative;
+      width: 74px;
+      height: 74px;
+      margin-top: -10px;
+      margin-bottom: -6px;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.58)) drop-shadow(0 0 18px rgba(247, 201, 72, 0.52));
+      animation: starBreath 3.2s ease-in-out infinite;
+    }
+
+    @keyframes starBreath {
+      0%, 100% { transform: scale(0.97); }
+      50% { transform: scale(1.05); }
+    }
+
+    .star-shimmer-sweep {
+      animation: sweepLight 4.5s ease-in-out infinite;
+    }
+
+    @keyframes sweepLight {
+      0%, 60% { opacity: 0; transform: translateX(-20px); }
+      78% { opacity: 0.9; }
+      100% { opacity: 0; transform: translateX(20px); }
+    }
+
+    /* Placa y picaporte realista en latón 3D */
+    .door-hardware {
+      position: absolute;
+      right: 16px;
+      top: 56%;
+      width: 34px;
+      height: 78px;
+      border-radius: 17px;
+      background: linear-gradient(180deg, #fff1b8 0%, #d4a017 30%, #8f6306 72%, #593b02 100%);
+      box-shadow:
+        0 6px 14px rgba(0, 0, 0, 0.55),
+        inset 0 2px 3px rgba(255, 255, 255, 0.6),
+        inset 0 -3px 5px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0 14px;
+      z-index: 6;
+    }
+
+    .door-knob-3d {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 26%, #ffffff 0%, #fff1b8 24%, #f7c948 52%, #a6720a 84%, #5e3e03 100%);
+      box-shadow:
+        0 6px 10px rgba(0, 0, 0, 0.6),
+        inset -2px -3px 5px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 241, 184, 0.5);
+    }
+
+    .door-keyhole {
+      width: 6px;
+      height: 11px;
+      background: #1a0f02;
+      border-radius: 50% 50% 2px 2px;
+      box-shadow: inset 0 1px 2px #000, 0 1px 0 rgba(255, 241, 184, 0.35);
+    }
+
+    /* Umbral escalonado de mármol/marfil */
+    .door-threshold {
+      position: absolute;
+      bottom: -24px;
+      left: -30px;
+      right: -30px;
+      height: 20px;
+      background: linear-gradient(180deg, #fffdf7 0%, #eadcc2 58%, #bfa57b 100%);
+      border-radius: 8px 8px 10px 10px;
+      box-shadow:
+        0 14px 28px rgba(0, 0, 0, 0.55),
+        inset 0 2px 2px rgba(255, 255, 255, 0.9);
+      border-bottom: 3px solid #8c6508;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Quicksand', sans-serif;
+      color: var(--ivory);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(rgba(247, 201, 72, 0.22) 1.25px, transparent 1.25px),
+        radial-gradient(rgba(255, 241, 184, 0.14) 0.9px, transparent 0.9px),
+        radial-gradient(circle at 50% 15%, rgba(24, 96, 69, 0.9) 0%, rgba(11, 50, 36, 0.96) 48%, rgba(7, 34, 24, 1) 100%);
+      background-size: 44px 44px, 28px 28px, 100% 100%;
+      background-position: 0 0, 14px 18px, 0 0;
+    }
+
+    .font-serif-luxe {
+      font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .font-script-serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* =====================================================================
+       CANVAS MÁGICO (NIEVE + ESTRELLAS + CONFETI)
+       ===================================================================== */
+    #magic-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Estrellitas CSS flotantes alrededor de la puerta */
+    .sparkle-star {
+      position: absolute;
+      pointer-events: none;
+      z-index: 5;
+      filter: drop-shadow(0 0 8px rgba(247, 201, 72, 0.9));
+      animation: twinkleFloat 3.2s ease-in-out infinite;
+    }
+
+    @keyframes twinkleFloat {
+      0%, 100% { transform: scale(0.55) translateY(0px) rotate(0deg); opacity: 0.35; }
+      50% { transform: scale(1.15) translateY(-10px) rotate(18deg); opacity: 1; }
+    }
+
+    /* Título con brillo dorado animado */
+    .gold-shimmer-text {
+      background: linear-gradient(120deg, #fffaf0 15%, #fff1b8 38%, #f7c948 50%, #fff1b8 62%, #fffaf0 85%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: textShimmer 5.5s linear infinite;
+      filter: drop-shadow(0 4px 18px rgba(247, 201, 72, 0.25));
+    }
+
+    @keyframes textShimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
+    }
+
+    /* =====================================================================
+       CUADRÍCULA ESTILO BENTO / MOSAICO PARA LAS CAJAS
+       ===================================================================== */
+    .gift-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      grid-auto-flow: dense;
+    }
+
+    @media (min-width: 640px) {
+      .gift-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+      .span-wide { grid-column: span 2; }
+      .span-tall { grid-row: span 2; }
+    }
+
+    @media (min-width: 1024px) {
+      .gift-grid {
+        grid-template-columns: repeat(6, 1fr);
+        gap: 18px;
+      }
+    }
+
+    .gift-box {
+      position: relative;
+      min-height: 128px;
+      height: 100%;
+      border-radius: 16px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow:
+        0 12px 26px rgba(0, 0, 0, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        inset 0 -3px 10px rgba(0, 0, 0, 0.18);
+      user-select: none;
+      will-change: transform, box-shadow;
+    }
+
+    /* Brillo diagonal (shimmer) al pasar el cursor */
+    .gift-box::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        115deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.36) 45%,
+        rgba(255, 241, 184, 0.45) 50%,
+        transparent 75%
+      );
+      transform: translateX(-120%);
+      transition: transform 0.65s ease;
+      pointer-events: none;
+    }
+
+    .gift-box:hover {
+      transform: translateY(-6px) rotate(-1.2deg) scale(1.03);
+      box-shadow:
+        0 20px 36px rgba(0, 0, 0, 0.5),
+        0 0 18px rgba(247, 201, 72, 0.28);
+    }
+
+    .gift-box:hover::after {
+      transform: translateX(120%);
+    }
+
+    .gift-box:active {
+      transform: scale(0.96);
+    }
+
+    /* Lazos satinados 3D */
+    .ribbon-v,
+    .ribbon-h {
+      position: absolute;
+      pointer-events: none;
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .ribbon-v {
+      top: 0;
+      bottom: 0;
+      left: 28%;
+      width: 14px;
+      transform: translateX(-50%);
+    }
+
+    .ribbon-h {
+      left: 0;
+      right: 0;
+      top: 30%;
+      height: 14px;
+      transform: translateY(-50%);
+    }
+
+    /* Moño 3D en el cruce */
+    .ribbon-bow {
+      position: absolute;
+      left: 28%;
+      top: 30%;
+      width: 30px;
+      height: 30px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 2;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.3));
+    }
+
+    .gift-number {
+      position: absolute;
+      bottom: 10px;
+      right: 14px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.25rem;
+      font-weight: 700;
+      line-height: 1;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      z-index: 2;
+    }
+
+    .gift-box.is-opened {
+      filter: saturate(0.9) brightness(0.96);
+    }
+
+    .gift-box.is-locked {
+      opacity: 0.72;
+    }
+
+    /* =====================================================================
+       MODAL DEL SOBRE ROJO TERCIOPELO 3D
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 20, 14, 0.84);
+      backdrop-filter: blur(8px);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.32s ease;
+    }
+
+    .modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 470px;
+      padding-top: 36px;
+      transform: translateY(30px) scale(0.92);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      perspective: 1000px;
+    }
+
+    .modal-backdrop.active .envelope-wrapper {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Solapa superior del sobre que se abre en 3D */
+    .envelope-flap {
+      position: absolute;
+      top: 18px;
+      left: 0;
+      right: 0;
+      height: 100px;
+      background: linear-gradient(180deg, #9f1239 0%, #c41e3a 100%);
+      clip-path: polygon(0 100%, 50% 0, 100% 100%);
+      transform-origin: bottom center;
+      transform: rotateX(180deg);
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 1;
+      opacity: 0.9;
+    }
+
+    .modal-backdrop.active .envelope-flap {
+      transform: rotateX(0deg);
+    }
+
+    .letter-card {
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(180deg, #fffdf8 0%, #fffaf0 100%);
+      color: #2b2118;
+      border-radius: 16px;
+      padding: 24px 20px 26px;
+      margin: 0 12px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+      max-height: 68vh;
+      overflow-y: auto;
+      transform: translateY(28px);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
+    }
+
+    .modal-backdrop.active .letter-card {
+      transform: translateY(0);
+    }
+
+    .letter-dashed-inner {
+      border: 2px dashed var(--ivory-border);
+      border-radius: 12px;
+      padding: 22px 18px;
+      text-align: center;
+    }
+
+    .envelope-base {
+      position: relative;
+      z-index: 3;
+      margin-top: -34px;
+      height: 86px;
+      background: linear-gradient(180deg, #e63950 0%, #b91c38 100%);
+      border-radius: 0 0 18px 18px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .envelope-base::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.14) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(0, 0, 0, 0.14) 25%, transparent 25%);
+      clip-path: polygon(0 0, 50% 62%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .wax-seal {
+      position: relative;
+      z-index: 4;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #fff1b8 0%, #f7c948 48%, #b47d0d 92%);
+      color: #5c3a02;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 5px 14px rgba(0, 0, 0, 0.4),
+        inset 0 2px 5px rgba(255, 255, 255, 0.65);
+      border: 2px solid rgba(140, 101, 8, 0.55);
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease;
+    }
+
+    /* =====================================================================
+       BOTÓN OCULTO DE PAPÁ NOEL (MODO DUEÑO)
+       ===================================================================== */
+    #santa-secret-btn {
+      position: fixed;
+      bottom: 14px;
+      right: 14px;
+      z-index: 40;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(255, 250, 240, 0.08);
+      border: 1px solid rgba(247, 201, 72, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 23px;
+      cursor: pointer;
+      opacity: 0.72;
+      transition: transform 0.22s ease, opacity 0.22s ease, background 0.22s ease;
+      backdrop-filter: blur(4px);
+    }
+
+    #santa-secret-btn:hover {
+      opacity: 1;
+      transform: scale(1.12);
+      background: rgba(247, 201, 72, 0.18);
+    }
+
+    #santa-secret-btn:active {
+      transform: scale(0.9);
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(212, 160, 23, 0.45); border-radius: 999px; }
+
+  .modal-backdrop{visibility:hidden;transition:opacity .32s,visibility 0s .32s}
+  .modal-backdrop.active{visibility:visible;transition:opacity .32s}
+  .gift-box:hover{transform:perspective(600px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px) scale(1.04)}
+  .gift-grid.entra .gift-box{animation:caer .7s cubic-bezier(.2,1.4,.4,1) backwards;animation-delay:calc(var(--i)*45ms)}
+  @keyframes caer{from{opacity:0;translate:0 -40px;scale:.6}}
+  #escena{position:fixed;left:0;bottom:0;width:100%;height:34vh;z-index:1;pointer-events:none;opacity:.8}
+  #trineo{position:fixed;top:0;left:0;width:min(250px,62vw);z-index:20;pointer-events:none;filter:drop-shadow(0 0 8px #fff1b888)}
+  .p1,.p2{animation:galope .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}
+  .p2{animation-direction:alternate-reverse}
+  @keyframes galope{from{transform:rotate(25deg)}to{transform:rotate(-25deg)}}
+  #welcome-view,#calendar-view{padding-top:110px}
+  #welcome-view{padding-bottom:90px}
+  #luces{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-around;z-index:30;pointer-events:none;border-top:2px solid #123}
+  #luces i{width:9px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 12px 3px var(--c);animation:luz 1.6s ease-in-out infinite alternate}
+  @keyframes luz{to{opacity:.25}}
+  #arbol{width:190px;margin:0 auto 14px;display:block}
+  #arbol circle{fill:#ffffff30;transition:fill .6s}
+  #arbol circle.on{fill:var(--c);filter:drop-shadow(0 0 5px var(--c))}
+  #musica{position:fixed;left:14px;bottom:14px;z-index:40;width:46px;height:46px;border-radius:50%;border:1px solid #f7c94866;background:#0b3224cc;font-size:20px}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+  .door-light-rays,.door-frame.is-open .door-light-rays{animation:spinRays 18s linear infinite;filter:none;will-change:transform}
+  .portal-star-pop{filter:drop-shadow(0 0 16px #ffe9a0);transition:transform 1.3s cubic-bezier(.25,.8,.25,1) .15s,opacity .6s ease .15s}
+  .door-frame.is-open .portal-star-pop{filter:drop-shadow(0 0 16px #ffe9a0);animation:flotar 2.4s ease-in-out 1.5s infinite}
+  @keyframes flotar{50%{translate:0 -9px;scale:1.05}}
+  .door-frame:not(.is-open):hover{animation:none}
+  .door-leaf{transition:transform 1.4s cubic-bezier(.45,.05,.2,1);will-change:transform}
+  .door-center-star-wrap{filter:drop-shadow(0 6px 10px #0008)}
+  #welcome-view{transition:opacity .7s ease,transform .7s ease}
+  .modal-backdrop{backdrop-filter:none}
+  #trineo{filter:none;will-change:transform;width:min(290px,72vw)}
+  </style>
+</head>
+<body class="relative">
+
+  <!-- Canvas de nieve, estrellitas titilantes y confeti -->
+  <svg id="escena" viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 170Q100 120 210 175T400 150V220H0z" fill="#dfeee8" opacity=".22"/><path d="M0 200Q130 165 240 200T400 190V220H0z" fill="#fffaf0" opacity=".35"/><path d="M30 100l31.499999999999996 90h-62.99999999999999z" fill="#06271b"/><circle cx="30" cy="100" r="2.5" fill="#fff1b8"/><path d="M75 140l21.0 60h-42.0z" fill="#06271b"/><circle cx="75" cy="140" r="2.5" fill="#fff1b8"/><path d="M330 121l26.25 75h-52.5z" fill="#06271b"/><circle cx="330" cy="121" r="2.5" fill="#fff1b8"/><path d="M372 83l36.75 105h-73.5z" fill="#06271b"/><circle cx="372" cy="83" r="2.5" fill="#fff1b8"/><path d="M250 160l15.749999999999998 45h-31.499999999999996z" fill="#06271b"/><circle cx="250" cy="160" r="2.5" fill="#fff1b8"/></svg>
+  <svg id="trineo" viewBox="0 0 320 100" aria-hidden="true">
+    <defs>
+      <linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff5263"/><stop offset=".55" stop-color="#c3122f"/><stop offset="1" stop-color="#5e0614"/></linearGradient>
+      <linearGradient id="gp" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#cf9359"/><stop offset=".6" stop-color="#8f552a"/><stop offset="1" stop-color="#4d2c14"/></linearGradient>
+      <radialGradient id="gs" cx=".4" cy=".35"><stop stop-color="#ffe3cb"/><stop offset="1" stop-color="#d99673"/></radialGradient><g id="reno">
+      <g stroke="#7a4a24" stroke-width="4" stroke-linecap="round" fill="none"><path class="p1" d="M14 62L4 80"/><path class="p2" d="M20 63L24 82"/><path class="p1" d="M38 63L34 82"/><path class="p2" d="M44 60L56 74"/></g>
+      <ellipse cx="29" cy="56" rx="21" ry="11" fill="url(#gp)"/><path d="M42 56L50 34L60 40L50 62z" fill="url(#gp)"/><ellipse cx="58" cy="36" rx="11" ry="8" fill="url(#gp)"/>
+      <path d="M52 29L46 12M49 21L40 17M57 28L62 11M60 19L69 16" stroke="#f1d9a0" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <circle cx="60" cy="34" r="1.8" fill="#20130a"/><circle cx="69" cy="38" r="3" fill="#3a2314"/><path d="M45 47l8 8" stroke="#e63950" stroke-width="4"/>
+    </g></defs>
+    <path d="M70 62Q150 74 270 48" stroke="#f7c948" stroke-width="2" fill="none"/>
+    <use href="#reno" x="125"/><use href="#reno" x="185" y="-4"/><use href="#reno" x="245" y="-9"/><circle cx="314" cy="29" r="4" fill="#ff3b3b"/>
+    <path d="M8 56Q-2 32 16 27L13 17L25 23L34 15L31 27Q48 36 38 58z" fill="url(#gp)"/><path d="M17 27q8 4 15 0" stroke="#f7c948" stroke-width="3" fill="none"/><circle cx="53" cy="39" r="14" fill="url(#gr)"/><path d="M42 52h22v16H42z" fill="url(#gr)"/>
+    <circle cx="55" cy="24" r="9" fill="url(#gs)"/><path d="M45 21Q53 0 68 18z" fill="url(#gr)"/><path d="M45 21h22" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="68" cy="18" r="4" fill="#fff"/>
+    <path d="M47 27q9 22 19 0q-9 6-19 0z" fill="#fff"/><circle cx="58" cy="23" r="1.3" fill="#222"/><path d="M58 45L78 56" stroke="#e63950" stroke-width="7" stroke-linecap="round"/>
+    <path d="M4 48Q18 66 46 60L76 54Q88 70 70 80H24Q4 74 4 48z" fill="url(#gr)" stroke="#f7c948" stroke-width="3"/>
+    <path d="M14 80l-3 10M66 80l4 10M2 90H78Q94 88 90 76" stroke="#f7c948" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M46 28q-4 8 3 11q0 8 8 7q5 8 11-1q8 1 6-8q4-6-4-9q-5 7-10 3q-6 5-14-3z" fill="#fff" stroke="#d5dbe4"/>
+    <path d="M52 29q6-5 10 0q5-4 9 1q-5 5-9 1q-5 4-10-2z" fill="#f4f6fa"/><circle cx="62" cy="26" r="3" fill="#e8897a"/><path d="M53 19h6M63 19h5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="80" cy="57" r="5" fill="#1d4d35"/><path d="M42 54h22" stroke="#1a1010" stroke-width="5"/><rect x="51" y="50" width="7" height="8" fill="none" stroke="#f7c948" stroke-width="2"/>
+    <path d="M12 58Q24 72 48 68L72 62" stroke="#ffd95a" stroke-width="1.5" fill="none"/>
+  </svg><div id="luces" aria-hidden="true"></div>
+  <button id="musica" type="button" aria-label="Activar o apagar caja de música">🔇</button>
+  <canvas id="magic-canvas" aria-hidden="true"></canvas>
+
+  <!-- Destello suave de luz (bloom) cuando la estrella sale de la puerta -->
+  <div id="door-bloom-flash" class="door-bloom-flash" aria-hidden="true"></div>
+
+  <!-- Toast de notificaciones -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[100] bg-[#fffaf0] text-[#0b3224] font-semibold text-sm px-5 py-2.5 rounded-full shadow-2xl border border-[#f7c948] opacity-0 pointer-events-none transition-all duration-300">
+    Mensaje
+  </div>
+
+  <!-- =====================================================================
+       VISTA 1: PANTALLA DE ENTRADA (PUERTA MÁGICA)
+       ===================================================================== -->
+  <section id="welcome-view" class="relative z-10 min-h-screen flex flex-col items-center justify-center px-5 py-10 text-center transition-all duration-700">
+    <p class="text-[11px] sm:text-xs tracking-[0.32em] uppercase text-[#fff1b8] font-bold mb-4 drop-shadow">
+      • 1 AL 24 DE DICIEMBRE •
+    </p>
+
+    <h1 class="font-serif-luxe gold-shimmer-text text-4xl sm:text-5xl md:text-6xl font-bold max-w-2xl leading-[1.12] mb-12">
+      Hola Karla, te tengo algo especial para ti
+    </h1>
+
+    <!-- Puerta Roja Terciopelo con aura y estrellitas -->
+    <div class="relative mb-12">
+      <div class="door-aura" aria-hidden="true"></div>
+
+      <!-- Estrellitas 4 puntas flotando alrededor de la puerta -->
+      <svg class="sparkle-star w-7 h-7 -top-6 -left-8" style="animation-delay: 0s;" viewBox="0 0 24 24" fill="#fff1b8"><path d="M12 1l2.8 7.2L22 11l-7.2 2.8L12 21l-2.8-7.2L2 11l7.2-2.8z"/></svg>
+      <svg class="sparkle-star w-5 h-5 top-8 -right-9" style="animation-delay: 0.9s;" viewBox="0 0 24 24" fill="#f7c948"><path d="M12 1l2.8 7.2L22 11l-7.2 2.8L12 21l-2.8-7.2L2 11l7.2-2.8z"/></svg>
+      <svg class="sparkle-star w-6 h-6 bottom-10 -left-10" style="animation-delay: 1.7s;" viewBox="0 0 24 24" fill="#f7c948"><path d="M12 1l2.8 7.2L22 11l-7.2 2.8L12 21l-2.8-7.2L2 11l7.2-2.8z"/></svg>
+      <svg class="sparkle-star w-4 h-4 -bottom-4 -right-6" style="animation-delay: 2.2s;" viewBox="0 0 24 24" fill="#fffaf0"><path d="M12 1l2.8 7.2L22 11l-7.2 2.8L12 21l-2.8-7.2L2 11l7.2-2.8z"/></svg>
+
+      <div class="door-scene">
+        <div id="advent-door" class="door-frame" role="button" tabindex="0" aria-label="Abrir la puerta del calendario">
+          <!-- Luz dorada radiante interior -->
+          <div class="door-inner-glow">
+            <div class="door-light-rays"></div>
+          </div>
+
+          <!-- Portal 3D exterior: Estrella de Belén que sobresale y resplandece hacia el usuario -->
+          <div class="door-portal-star-stage" aria-hidden="true">
+            <div class="portal-star-pop">
+              <div class="orbital-ring">
+                <span class="orbital-dot" style="top: 0; left: 50%; transform: translateX(-50%);"></span>
+                <span class="orbital-dot" style="bottom: 10%; left: 10%; width: 5px; height: 5px;"></span>
+                <span class="orbital-dot" style="top: 32%; right: 2%; width: 6px; height: 6px;"></span>
+                <span class="orbital-dot" style="bottom: 2%; right: 32%; width: 4px; height: 4px;"></span>
+              </div>
+              <svg class="w-full h-full" viewBox="0 0 120 120">
+                <defs>
+                  <radialGradient id="popStarGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="42%" stop-color="#fff4bf" stop-opacity="0.92" />
+                    <stop offset="100%" stop-color="#f7c948" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="popLight" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="55%" stop-color="#fff3b0" />
+                    <stop offset="100%" stop-color="#f7c948" />
+                  </linearGradient>
+                  <linearGradient id="popDark" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#e0a81b" />
+                    <stop offset="100%" stop-color="#8c5800" />
+                  </linearGradient>
+                </defs>
+                <circle cx="60" cy="60" r="56" fill="url(#popStarGlow)" />
+                <polygon points="60,2 60,60 47,47" fill="url(#popLight)" />
+                <polygon points="60,2 60,60 73,47" fill="url(#popDark)" />
+                <polygon points="118,60 60,60 73,47" fill="url(#popLight)" />
+                <polygon points="118,60 60,60 73,73" fill="url(#popDark)" />
+                <polygon points="60,118 60,60 73,73" fill="url(#popDark)" />
+                <polygon points="60,118 60,60 47,73" fill="url(#popLight)" />
+                <polygon points="2,60 60,60 47,73" fill="url(#popDark)" />
+                <polygon points="2,60 60,60 47,47" fill="url(#popLight)" />
+                <circle cx="60" cy="60" r="7" fill="#ffffff" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Hoja de la puerta 3D lacada -->
+          <div class="door-leaf">
+            <div class="door-arch-molding" aria-hidden="true"></div>
+
+            <!-- Corona navideña hiperdetallada SVG 3D -->
+            <svg viewBox="0 0 140 140" class="w-28 h-28 drop-shadow-[0_10px_14px_rgba(0,0,0,0.58)] relative z-10" aria-hidden="true">
+              <defs>
+                <radialGradient id="berryRed" cx="35%" cy="32%" r="65%">
+                  <stop offset="0%" stop-color="#ff8fa3" />
+                  <stop offset="40%" stop-color="#e63950" />
+                  <stop offset="100%" stop-color="#750d1e" />
+                </radialGradient>
+                <radialGradient id="goldBauble" cx="32%" cy="28%" r="68%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="35%" stop-color="#fff1b8" />
+                  <stop offset="70%" stop-color="#d4a017" />
+                  <stop offset="100%" stop-color="#7a5204" />
+                </radialGradient>
+                <linearGradient id="bowRed" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ff4d6d" />
+                  <stop offset="50%" stop-color="#c41e3a" />
+                  <stop offset="100%" stop-color="#6b0f1f" />
+                </linearGradient>
+              </defs>
+              <!-- Sombra base de la corona -->
+              <circle cx="70" cy="74" r="40" fill="none" stroke="rgba(0,0,0,0.45)" stroke-width="26" />
+              <!-- Ramas de pino en 3 capas para volumen -->
+              <circle cx="70" cy="70" r="39" fill="none" stroke="#082419" stroke-width="24" />
+              <circle cx="70" cy="70" r="39" fill="none" stroke="#0f4c35" stroke-width="19" stroke-dasharray="9 6" />
+              <circle cx="70" cy="70" r="39" fill="none" stroke="#1b7a53" stroke-width="13" stroke-dasharray="7 9" />
+              <circle cx="70" cy="70" r="39" fill="none" stroke="#34a86e" stroke-width="6" stroke-dasharray="5 12" />
+              <!-- Piñas / acentos oscuros -->
+              <ellipse cx="42" cy="84" rx="5.5" ry="7.5" fill="#5c3a21" transform="rotate(-35 42 84)" />
+              <ellipse cx="98" cy="84" rx="5.5" ry="7.5" fill="#5c3a21" transform="rotate(35 98 84)" />
+              <!-- Bayas rojas 3D -->
+              <circle cx="44" cy="48" r="4.8" fill="url(#berryRed)" />
+              <circle cx="52" cy="42" r="3.6" fill="url(#berryRed)" />
+              <circle cx="96" cy="50" r="4.8" fill="url(#berryRed)" />
+              <circle cx="88" cy="44" r="3.4" fill="url(#berryRed)" />
+              <circle cx="34" cy="72" r="4.6" fill="url(#berryRed)" />
+              <circle cx="106" cy="72" r="4.6" fill="url(#berryRed)" />
+              <circle cx="62" cy="107" r="4.5" fill="url(#berryRed)" />
+              <circle cx="78" cy="107" r="4.5" fill="url(#berryRed)" />
+              <!-- Esferas doradas 3D -->
+              <circle cx="70" cy="109" r="5.5" fill="url(#goldBauble)" />
+              <circle cx="36" cy="58" r="4.6" fill="url(#goldBauble)" />
+              <circle cx="104" cy="58" r="4.6" fill="url(#goldBauble)" />
+              <circle cx="52" cy="101" r="4" fill="url(#goldBauble)" />
+              <circle cx="88" cy="101" r="4" fill="url(#goldBauble)" />
+              <!-- Lazo satinado rojo/dorado esculpido -->
+              <path d="M64 36 C52 54, 42 64, 38 72 L48 68 L52 76 C58 64, 65 50, 70 36 Z" fill="url(#bowRed)" />
+              <path d="M76 36 C88 54, 98 64, 102 72 L92 68 L88 76 C82 64, 75 50, 70 36 Z" fill="url(#bowRed)" />
+              <path d="M70 33 C52 14, 34 22, 46 39 C54 46, 65 39, 70 33 Z" fill="url(#bowRed)" stroke="#f7c948" stroke-width="1.2" />
+              <path d="M70 33 C88 14, 106 22, 94 39 C86 46, 75 39, 70 33 Z" fill="url(#bowRed)" stroke="#f7c948" stroke-width="1.2" />
+              <ellipse cx="70" cy="34" rx="7" ry="6" fill="url(#goldBauble)" />
+            </svg>
+
+            <!-- Estrella central 3D facetada en oro y bronce -->
+            <div class="door-center-star-wrap" aria-hidden="true">
+              <svg viewBox="0 0 120 120" class="w-full h-full">
+                <defs>
+                  <radialGradient id="starAura" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fff7d1" stop-opacity="0.85" />
+                    <stop offset="55%" stop-color="#f7c948" stop-opacity="0.28" />
+                    <stop offset="100%" stop-color="#f7c948" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="facetLight" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="45%" stop-color="#fff4bf" />
+                    <stop offset="100%" stop-color="#f7c948" />
+                  </linearGradient>
+                  <linearGradient id="facetDark" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#d49c17" />
+                    <stop offset="60%" stop-color="#a66c00" />
+                    <stop offset="100%" stop-color="#6e4400" />
+                  </linearGradient>
+                  <linearGradient id="facetMid" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ffe58f" />
+                    <stop offset="100%" stop-color="#c48b11" />
+                  </linearGradient>
+                </defs>
+                <!-- Halo dorado -->
+                <circle cx="60" cy="60" r="56" fill="url(#starAura)" />
+                <!-- Rayos diagonales secundarios (estrella de Belén 8 puntas) -->
+                <polygon points="60,60 32,32 52,52" fill="url(#facetLight)" />
+                <polygon points="60,60 32,32 52,60" fill="url(#facetDark)" />
+                <polygon points="60,60 88,32 68,52" fill="url(#facetMid)" />
+                <polygon points="60,60 88,32 60,52" fill="url(#facetLight)" />
+                <polygon points="60,60 88,88 68,68" fill="url(#facetDark)" />
+                <polygon points="60,60 88,88 68,60" fill="url(#facetMid)" />
+                <polygon points="60,60 32,88 52,68" fill="url(#facetMid)" />
+                <polygon points="60,60 32,88 60,68" fill="url(#facetDark)" />
+                <!-- Punta Superior -->
+                <polygon points="60,6 60,60 49,49" fill="url(#facetLight)" />
+                <polygon points="60,6 60,60 71,49" fill="url(#facetDark)" />
+                <!-- Punta Derecha -->
+                <polygon points="114,60 60,60 71,49" fill="url(#facetLight)" />
+                <polygon points="114,60 60,60 71,71" fill="url(#facetDark)" />
+                <!-- Punta Inferior -->
+                <polygon points="60,114 60,60 71,71" fill="url(#facetDark)" />
+                <polygon points="60,114 60,60 49,71" fill="url(#facetMid)" />
+                <!-- Punta Izquierda -->
+                <polygon points="6,60 60,60 49,71" fill="url(#facetDark)" />
+                <polygon points="6,60 60,60 49,49" fill="url(#facetLight)" />
+                <!-- Núcleo / gema central -->
+                <circle cx="60" cy="60" r="6" fill="#fffdf0" stroke="#d49c17" stroke-width="1.5" />
+                <line class="star-shimmer-sweep" x1="25" y1="25" x2="95" y2="95" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+              </svg>
+            </div>
+
+            <!-- Paneles inferiores tallados 3D -->
+            <div class="door-panels-row" aria-hidden="true">
+              <div class="door-panel-3d"></div>
+              <div class="door-panel-3d"></div>
+            </div>
+
+            <!-- Placa y picaporte en latón 3D -->
+            <div class="door-hardware" aria-hidden="true">
+              <div class="door-knob-3d"></div>
+              <div class="door-keyhole"></div>
+            </div>
+          </div>
+
+          <div class="door-threshold"></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="text-sm sm:text-base text-[#fff1b8]/90 font-medium tracking-wide animate-pulse">
+      Haz clic en la puerta para abrir
+    </p>
+  </section>
+
+  <!-- =====================================================================
+       VISTA INTERMEDIA: CARTA ESPECIAL DE BIENVENIDA ("LAMENTO LA DEMORA")
+       ===================================================================== -->
+  <section id="delay-letter-view" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="delay-letter-title">
+    <div class="envelope-wrapper">
+      <div class="envelope-flap" aria-hidden="true"></div>
+
+      <div class="letter-card">
+        <div class="letter-dashed-inner">
+          <div class="text-3xl mb-2">🎄✨</div>
+          <p class="text-[11px] font-bold tracking-[0.24em] uppercase text-[#a36f14] mb-2">
+            Para Karla • Con cariño, Carlos
+          </p>
+          <h2 id="delay-letter-title" class="font-serif-luxe text-3xl sm:text-4xl font-bold text-[#2b2118] leading-tight mb-4">
+            ¡Lamento la demora! 😅
+          </h2>
+          <p class="text-sm sm:text-base text-[#463628] leading-relaxed">
+            Lamento la demora, la cena navideña estuvo muy movida... pero ya está listo tu calendario de adviento especial. Espero que lo disfrutes muchísimo, regalo por regalo. 🎄✨
+          </p>
+
+          <div class="mt-6">
+            <button id="go-to-gifts-btn" type="button" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#c41e3a] via-[#e63950] to-[#c41e3a] hover:brightness-110 text-[#fffaf0] font-bold text-sm sm:text-base px-7 py-3 rounded-full shadow-xl border border-[#f7c948]/70 transition transform hover:scale-105 active:scale-95">
+              Ir a mis regalos 🎁
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="envelope-base">
+        <div class="wax-seal">C</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       VISTA 2: CALENDARIO DE ADVIENTO (MOSAICO BENTO)
+       ===================================================================== -->
+  <main id="calendar-view" class="relative z-10 hidden min-h-screen px-4 sm:px-6 lg:px-10 py-10 sm:py-12 max-w-6xl mx-auto">
+    <header class="text-center mb-10 sm:mb-12">
+      <p class="text-[11px] sm:text-xs tracking-[0.32em] uppercase text-[#fff1b8] font-bold mb-3">
+        • 1 AL 24 DE DICIEMBRE •
+      </p>
+      <h2 class="font-serif-luxe gold-shimmer-text text-4xl sm:text-5xl md:text-6xl font-bold mb-3">
+        Calendario de Adviento de Karla
+      </h2>
+      <p class="text-sm sm:text-base text-[#e6f2ec]/85 max-w-xl mx-auto mb-5">
+        Toca la casilla de cada día para descubrir tu sorpresa de Carlos.
+      </p>
+
+      <svg id="arbol" viewBox="0 0 200 220" aria-label="Árbol que se enciende con cada regalo"><path d="M100 12L150 80H128L170 138H142L190 196H10L58 138H30L72 80H50Z" fill="#12603f"/><path d="M88 196h24v22H88z" fill="#6b4226"/><text x="100" y="20" text-anchor="middle" font-size="28" fill="#f7c948">★</text></svg>
+      <!-- Barra de progreso de regalos abiertos -->
+      <div class="inline-flex flex-col items-center gap-2 bg-black/25 border border-[#f7c948]/30 backdrop-blur-sm px-5 py-2.5 rounded-2xl">
+        <span id="progress-label" class="text-xs font-bold tracking-wider uppercase text-[#fff1b8]">
+          0 / 24 regalos abiertos ✨
+        </span>
+        <div class="w-48 h-2 bg-white/15 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-[#d4a017] via-[#f7c948] to-[#fff1b8] rounded-full transition-all duration-500" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div id="owner-badge" class="hidden mt-4 inline-flex items-center gap-2 bg-[#f7c948]/20 border border-[#f7c948]/60 text-[#fff1b8] text-xs font-bold px-4 py-1.5 rounded-full ml-2">
+        <span>🎅</span> Modo Dueño activo — Haz clic en un día para editarlo
+      </div>
+    </header>
+
+    <!-- Cuadrícula Bento de regalos -->
+    <section id="gift-grid" class="gift-grid pb-14" aria-label="Días del calendario de adviento"></section>
+
+    <footer class="text-center text-xs text-[#fff1b8]/60 pb-8">
+      Hecho con todo cariño de Carlos para Karla • Navidad 2026 ✨
+    </footer>
+  </main>
+
+  <!-- =====================================================================
+       MODAL DE SORPRESA: SOBRE ROJO TERCIOPELO 3D
+       ===================================================================== -->
+  <div id="gift-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="envelope-wrapper">
+      <div class="envelope-flap" aria-hidden="true"></div>
+
+      <div class="letter-card">
+        <div class="letter-dashed-inner">
+          <div id="modal-icon" class="text-3xl mb-2">🎁</div>
+          <p id="modal-date" class="text-[11px] font-bold tracking-[0.24em] uppercase text-[#a36f14] mb-2">
+            1 DE DICIEMBRE
+          </p>
+          <h3 id="modal-title" class="font-serif-luxe text-3xl sm:text-4xl font-bold text-[#2b2118] leading-tight mb-2">
+            Título del regalo
+          </h3>
+          <p id="modal-subtitle" class="font-script-serif italic text-xl text-[#c41e3a] mb-4">
+            Una pequeña sorpresa
+          </p>
+
+          <div id="modal-content" class="text-sm sm:text-base text-[#463628] leading-relaxed space-y-4"></div>
+
+          <p class="mt-6 text-xs text-[#8a7560] font-semibold">
+            Para Karla, con todo cariño de Carlos ✨
+          </p>
+        </div>
+      </div>
+
+      <div class="envelope-base">
+        <div class="wax-seal">K</div>
+      </div>
+
+      <div class="text-center mt-5">
+        <button id="close-gift-modal" type="button" class="bg-[#fffaf0] hover:bg-white text-[#0b3224] font-bold text-sm px-7 py-2.5 rounded-full shadow-xl border border-[#f7c948] transition transform hover:scale-105 active:scale-95">
+          Volver al calendario
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       BOTÓN SECRETO DE PAPÁ NOEL (5 CLICS PARA MODO DUEÑO)
+       ===================================================================== -->
+  <button id="santa-secret-btn" type="button" title="🎅" aria-label="Botón secreto">
+    🎅
+  </button>
+
+  <!-- =====================================================================
+       MODAL DE CONTRASEÑA DEL MODO DUEÑO
+       ===================================================================== -->
+  <div id="password-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div id="password-card" class="bg-[#fffaf0] text-[#0b3224] rounded-2xl p-6 sm:p-7 w-full max-w-sm shadow-2xl border-2 border-[#f7c948]">
+      <div class="text-center mb-5">
+        <div class="text-4xl mb-2">🎅🔐</div>
+        <h3 class="font-serif-luxe text-3xl font-bold">Modo Dueño</h3>
+        <p class="text-xs text-[#4b6358] mt-1">Ingresa la contraseña de Carlos para editar los regalos.</p>
+      </div>
+
+      <form id="password-form" class="space-y-4">
+        <input
+          id="owner-password-input"
+          type="password"
+          placeholder="Contraseña..."
+          class="w-full px-4 py-3 rounded-xl border border-[#e4d2b4] bg-white text-[#0b3224] focus:outline-none focus:ring-2 focus:ring-[#0b3224]"
+          autocomplete="off"
+        />
+        <p id="password-error" class="hidden text-xs text-red-600 font-semibold text-center">
+          Contraseña incorrecta. Intenta de nuevo.
+        </p>
+        <div class="flex gap-2">
+          <button type="button" id="cancel-password-btn" class="flex-1 py-2.5 rounded-xl border border-[#e4d2b4] text-sm font-semibold text-[#4b6358] hover:bg-[#f2e8d5]">
+            Cancelar
+          </button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-[#0b3224] text-[#fffaf0] text-sm font-semibold hover:bg-[#144d38]">
+            Entrar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       PANEL COMPLETO DE EDICIÓN (MODO DUEÑO)
+       ===================================================================== -->
+  <div id="owner-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="bg-[#fffaf0] text-[#1f2937] rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl border-2 border-[#f7c948] p-5 sm:p-7">
+      <div class="flex items-start justify-between gap-4 border-b border-[#e4d2b4] pb-4 mb-5">
+        <div>
+          <h3 class="font-serif-luxe text-3xl font-bold text-[#0b3224]">🎅 Panel de Edición (Carlos)</h3>
+          <p class="text-xs text-gray-600 mt-0.5">Edita los regalos de Karla. Los cambios se guardan en localStorage.</p>
+        </div>
+        <button id="close-owner-modal" type="button" class="text-gray-500 hover:text-gray-800 text-2xl leading-none px-2">×</button>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-[#f3ecdc] p-3.5 rounded-xl mb-5 border border-[#e4d2b4]">
+        <div>
+          <p class="text-sm font-bold text-[#0b3224]">Desbloquear todos los días</p>
+          <p class="text-xs text-gray-600">Actívalo para probar todos los días sin esperar la fecha real.</p>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer">
+          <input id="unlock-all-toggle" type="checkbox" class="sr-only peer" />
+          <div class="w-11 h-6 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#0b3224]"></div>
+        </label>
+      </div>
+
+      <form id="editor-form" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="edit-day" class="block text-xs font-bold uppercase tracking-wider text-[#0b3224] mb-1">Día a editar</label>
+            <select id="edit-day" class="w-full px-3.5 py-2.5 rounded-xl border border-[#e4d2b4] bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#0b3224]"></select>
+          </div>
+          <div>
+            <label for="edit-type" class="block text-xs font-bold uppercase tracking-wider text-[#0b3224] mb-1">Tipo de sorpresa</label>
+            <select id="edit-type" class="w-full px-3.5 py-2.5 rounded-xl border border-[#e4d2b4] bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#0b3224]">
+              <option value="text">💌 Mensaje especial</option>
+              <option value="voucher">🎟️ Vale canjeable</option>
+              <option value="photo">📸 Foto (URL)</option>
+              <option value="youtube">🎵 YouTube (Video o Música)</option>
+              <option value="tiktok">🎬 TikTok (Enlace directo)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="edit-title" class="block text-xs font-bold uppercase tracking-wider text-[#0b3224] mb-1">Título</label>
+            <input id="edit-title" type="text" placeholder="Ej: Válido por un café" class="w-full px-3.5 py-2.5 rounded-xl border border-[#e4d2b4] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0b3224]" />
+          </div>
+          <div>
+            <label for="edit-subtitle" class="block text-xs font-bold uppercase tracking-wider text-[#0b3224] mb-1">Subtítulo / Nota corta</label>
+            <input id="edit-subtitle" type="text" placeholder="Ej: Empezamos suave..." class="w-full px-3.5 py-2.5 rounded-xl border border-[#e4d2b4] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0b3224]" />
+          </div>
+        </div>
+
+        <div>
+          <label for="edit-message" class="block text-xs font-bold uppercase tracking-wider text-[#0b3224] mb-1">Mensaje principal</label>
+          <textarea id="edit-message" rows="3" placeholder="Escribe una dedicatoria linda para Karla..." class="w-full px-3.5 py-2.5 rounded-xl border border-[#e4d2b4] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0b3224]"></textarea>
+        </div>
+
+        <div id="media-input-group" class="hidden space-y-2">
+          <label id="media-label" for="edit-media" class="block text-xs font-bold uppercase tracking-wider text-[#0b3224]">Enlace / URL</label>
+          <input id="edit-media" type="text" placeholder="Pega el enlace aquí..." class="w-full px-3.5 py-2.5 rounded-xl border border-[#e4d2b4] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0b3224]" />
+        </div>
+
+        <div class="flex flex-wrap gap-2 pt-2">
+          <button type="submit" class="flex-1 min-w-[160px] py-2.5 px-4 rounded-xl bg-[#0b3224] text-[#fffaf0] font-semibold text-sm hover:bg-[#144d38] transition">
+            💾 Guardar cambios del día
+          </button>
+          <button id="preview-day-btn" type="button" class="py-2.5 px-4 rounded-xl border border-[#0b3224] text-[#0b3224] font-semibold text-sm hover:bg-[#0b3224]/10 transition">
+            👀 Ver cómo queda
+          </button>
+        </div>
+      </form>
+
+      <div class="mt-6 pt-5 border-t border-[#e4d2b4] flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap gap-2">
+          <button id="export-json-btn" type="button" class="py-2 px-3.5 rounded-xl bg-[#f7c948]/25 text-[#7a5404] font-bold text-xs border border-[#d4a017]/40 hover:bg-[#f7c948]/40 transition">
+            ⬇️ Exportar JSON
+          </button>
+          <button id="copy-json-btn" type="button" class="py-2 px-3.5 rounded-xl bg-[#f7c948]/25 text-[#7a5404] font-bold text-xs border border-[#d4a017]/40 hover:bg-[#f7c948]/40 transition">
+            📋 Copiar JSON
+          </button>
+        </div>
+        <button id="logout-owner-btn" type="button" class="py-2 px-3.5 rounded-xl bg-red-100 text-red-700 font-bold text-xs hover:bg-red-200 transition">
+          Cerrar Modo Dueño
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: ANIMACIONES, CANVAS MÁGICO Y LÓGICA DEL CALENDARIO
+       ===================================================================== -->
+  <script>
+    const OWNER_PASSWORD = 'carlos2026';
+    const STORAGE_KEY_GIFTS = 'karla_advent_gifts_v2';
+    const STORAGE_KEY_OPENED = 'karla_advent_opened_v2';
+    const STORAGE_KEY_UNLOCK_ALL = 'karla_advent_unlock_all_v2';
+
+    const SHUFFLED_DAYS = [
+      14, 7, 19, 2, 11, 23,
+      5, 16, 3, 20, 8, 12,
+      24, 1, 17, 6, 15, 9,
+      21, 13, 4, 18, 22, 10
+    ];
+
+    // Tamaños bento para dar el efecto mosaico de las cajas de regalo
+    const BENTO_SPANS = {
+      14: 'span-wide',
+      19: 'span-tall',
+      24: 'span-wide',
+      20: 'span-wide',
+      1: 'span-wide'
+    };
+
+    // Paleta vibrante con degradados satinados y lazos metálicos
+    const BOX_THEMES = [
+      { bg: 'linear-gradient(145deg, #e63950, #9e1129)', ribbon: 'linear-gradient(90deg, #fff1b8, #f7c948, #d4a017)', text: '#ffffff' },
+      { bg: 'linear-gradient(145deg, #fffaf0, #eadcc2)', ribbon: 'linear-gradient(90deg, #e63950, #c41e3a)', text: '#2b2118' },
+      { bg: 'linear-gradient(145deg, #1b7a53, #0b3d29)', ribbon: 'linear-gradient(90deg, #fff1b8, #f7c948)', text: '#ffffff' },
+      { bg: 'linear-gradient(145deg, #1d4ed8, #1e3a8a)', ribbon: 'linear-gradient(90deg, #ffffff, #e2e8f0)', text: '#ffffff' },
+      { bg: 'linear-gradient(145deg, #f7c948, #b8840c)', ribbon: 'linear-gradient(90deg, #fffaf0, #ffe89e)', text: '#3b2600' },
+      { bg: 'linear-gradient(145deg, #9d174d, #500724)', ribbon: 'linear-gradient(90deg, #fce7f3, #f9a8d4)', text: '#ffffff' },
+      { bg: 'linear-gradient(145deg, #c2410c, #7c2d12)', ribbon: 'linear-gradient(90deg, #fff1b8, #f7c948)', text: '#ffffff' },
+      { bg: 'linear-gradient(145deg, #0f766e, #115e59)', ribbon: 'linear-gradient(90deg, #ccfbf1, #99f6e4)', text: '#ffffff' }
+    ];
+
+    const DEFAULT_GIFTS = {
+      1: {
+        type: 'text',
+        title: 'Gracias por todo, Karla',
+        subtitle: 'Día 1 • Un mensaje de corazón ✨',
+        message: 'Quiero agradecerte de verdad por tu amistad, tu buena vibra y por estar siempre presente. Deseo de todo corazón que a ti y a toda tu familia les llegue muchísima fuerza, salud, paz y cosas bonitas en todo lo que se viene. ¡Nunca dejes de brillar!',
+        media: ''
+      },
+      2: {
+        type: 'voucher',
+        title: 'Válido por un Gloss ✨',
+        subtitle: 'Cupón canjeable #1',
+        message: 'Para que brilles aún más estas fiestas. Solo dime cuál te gusta y yo me encargo.',
+        media: ''
+      },
+      3: {
+        type: 'youtube',
+        title: 'Merry Christmas 🎶',
+        subtitle: 'Música navideña para ti',
+        message: 'Una canción navideña para ponerte en modo festivo.',
+        media: 'https://www.youtube.com/watch?v=E8gmARGvPlI'
+      },
+      4: {
+        type: 'tiktok',
+        title: 'Un TikTok para ti 🎵',
+        subtitle: 'Para sacarte una sonrisa',
+        message: 'Hoy toca sonreír: este día es para ti.',
+        media: 'https://www.tiktok.com/'
+      },
+      5: {
+        type: 'voucher',
+        title: 'Válido por una salida a cafetería ☕',
+        subtitle: 'Cupón canjeable #2',
+        message: 'Tú eliges la cafetería que gustes, yo invito. Solo avísame cuándo tienes tiempo.',
+        media: ''
+      },
+      6: {
+        type: 'photo',
+        title: 'Una foto especial 📸',
+        subtitle: 'Un bonito recuerdo',
+        message: 'Siempre se agradece tener en la vida a personas tan genuinas y alegres como tú.',
+        media: 'foto.jpg'
+      },
+      7: {
+        type: 'youtube',
+        title: 'Navidad al estilo BTS 💜🎄',
+        subtitle: 'Música especial para ti',
+        message: 'Canción navideña de BTS para disfrutar este diciembre.',
+        media: 'https://www.youtube.com/results?search_query=BTS+Christmas+song'
+      },
+      8: {
+        type: 'text',
+        title: 'Dato curioso del día 🧠',
+        subtitle: 'Para que te sorprendas un poco',
+        message: 'Cuando te contagias de gripe, el virus altera temporalmente tu comportamiento y te vuelve socialmente más activo. Esto es una estrategia evolutiva del patógeno para lograr esparcirse a más huéspedes.',
+        media: ''
+      },
+      9: {
+        type: 'voucher',
+        title: 'Válido por helados 🍦',
+        subtitle: 'Cupón canjeable #3',
+        message: 'Un buen helado nunca falla. ¡Disfrútalo cuando gustes!',
+        media: ''
+      },
+      10: {
+        type: 'tiktok',
+        title: 'Otro TikTok especial 🎬',
+        subtitle: 'Dale play',
+        message: 'Hoy toca sonreír: este día es para ti.',
+        media: 'https://www.tiktok.com/'
+      },
+      11: {
+        type: 'voucher',
+        title: 'Válido por mascarillas faciales 🧖‍♀️',
+        subtitle: 'Cupón canjeable #4',
+        message: 'Para un momento de relax y skincare bien merecido.',
+        media: ''
+      },
+      12: {
+        type: 'text',
+        title: '¿Qué tal el regalo? 😆',
+        subtitle: 'Pregunta seria...',
+        message: 'Quiero saber si te está gustando el detallazo regalazo de buen calendario tardío de adviento 😆 planeado a última hora.',
+        media: ''
+      },
+      13: {
+        type: 'text',
+        title: 'Disfruta con los tuyos ❤️',
+        subtitle: 'Mensaje del día',
+        message: 'De verdad deseo que estés disfrutando mucho con tu familia en estos días.',
+        media: ''
+      },
+      14: {
+        type: 'text',
+        title: 'Cómo canjear tus vales 📲',
+        subtitle: 'Lee con atención',
+        message: 'No tengas pena en canjear los vales: tomas captura y me los mandas por WhatsApp, vale por vale (no de golpe 😆). El que más te llame la atención me lo mandas y yo lo cumplo.',
+        media: ''
+      },
+      15: {
+        type: 'voucher',
+        title: 'Válido por frutillas 🍓',
+        subtitle: 'Cupón canjeable #5',
+        message: 'Deliciosas frutillas para endulzar el día.',
+        media: ''
+      },
+      16: {
+        type: 'voucher',
+        title: 'Válido por photocards de BTS 💜',
+        subtitle: 'Cupón canjeable #6',
+        message: 'Para seguir sumando a tu colección.',
+        media: ''
+      },
+      17: {
+        type: 'voucher',
+        title: 'Válido por medias XD 🧦',
+        subtitle: 'Cupón canjeable #7',
+        message: 'Porque nunca sobran unas buenas medias… XD',
+        media: ''
+      },
+      18: {
+        type: 'text',
+        title: 'Cuídense mucho 💛',
+        subtitle: 'Un recordatorio importante',
+        message: 'Cuida mucho de ti, de tu hermana y de toda tu familia.',
+        media: ''
+      },
+      19: {
+        type: 'text',
+        title: 'Advertencia navideña 🍲',
+        subtitle: 'Consejo del día',
+        message: 'Recomiendo no abusar de la picana.',
+        media: ''
+      },
+      20: {
+        type: 'voucher',
+        title: 'Válido por galletas 🍪',
+        subtitle: 'Cupón canjeable #8',
+        message: 'Para disfrutar con un buen café o té.',
+        media: ''
+      },
+      21: {
+        type: 'voucher',
+        title: 'Un poderoso rímel 🖤',
+        subtitle: 'Cupón canjeable #9',
+        message: 'Válido por un poderoso rímel.',
+        media: ''
+      },
+      22: {
+        type: 'text',
+        title: 'Abrazo virtual 🫂',
+        subtitle: 'Conexión establecida',
+        message: 'Dame un abrazo por Bluetooth.',
+        media: ''
+      },
+      23: {
+        type: 'voucher',
+        title: 'Válido por más helados 🍧',
+        subtitle: 'Cupón canjeable #10',
+        message: 'Porque está grave el calor.',
+        media: ''
+      },
+      24: {
+        type: 'voucher',
+        title: '¡Regalo Sorpresa! 😮😮😮😮',
+        subtitle: 'Gran final • 24 de diciembre',
+        message: 'Llegaste al día 24… prepárate para tu regalo sorpresa 😮😮😮😮',
+        media: ''
+      }
+    };
+
+    let giftsData = loadJSON(STORAGE_KEY_GIFTS, DEFAULT_GIFTS);
+    let openedDays = loadJSON(STORAGE_KEY_OPENED, []);
+    let unlockAllDays = localStorage.getItem(STORAGE_KEY_UNLOCK_ALL) === 'true';
+    let isOwnerMode = false;
+    let santaClicks = 0;
+    let santaClickTimer = null;
+
+    function loadJSON(key, fallback) {
+      try {
+        const s = localStorage.getItem(key);
+        return s ? (Array.isArray(fallback) ? JSON.parse(s) : { ...fallback, ...JSON.parse(s) }) : JSON.parse(JSON.stringify(fallback));
+      } catch {
+        return JSON.parse(JSON.stringify(fallback));
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0', 'pointer-events-none');
+      t.classList.add('opacity-100');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => {
+        t.classList.add('opacity-0', 'pointer-events-none');
+        t.classList.remove('opacity-100');
+      }, 2600);
+    }
+
+    function extractYouTubeId(url) {
+      if (!url) return null;
+      const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : null;
+    }
+
+    function isDayUnlocked(day) {
+      if (isOwnerMode || unlockAllDays) return true;
+      return new Date() >= new Date(2026, 11, day);
+    }
+    /* =====================================================================
+       CANVAS MÁGICO: NIEVE, ESTRELLITAS TITILANTES Y CONFETI EXPLOSIVO
+       ===================================================================== */
+    const canvas = document.getElementById('magic-canvas');
+    const ctx = canvas.getContext('2d');
+    let flakes = [];
+    let sparkles = [];
+    let confetti = [];
+
+    function resizeCanvas() {
+      const d = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = innerWidth * d; canvas.height = innerHeight * d;
+      ctx.setTransform(d, 0, 0, d, 0, 0);
+    }
+
+    function initParticles() {
+      resizeCanvas();
+      flakes = Array.from({ length: 55 }, () => ({
+        x: Math.random() * innerWidth,
+        y: Math.random() * innerHeight,
+        r: Math.random() * 2.6 + 1,
+        vy: Math.random() * 0.9 + 0.35,
+        vx: (Math.random() - 0.5) * 0.45,
+        a: Math.random() * 0.65 + 0.25
+      }));
+      sparkles = Array.from({ length: 28 }, () => ({
+        x: Math.random() * innerWidth,
+        y: Math.random() * innerHeight,
+        size: Math.random() * 5 + 3,
+        phase: Math.random() * Math.PI * 2,
+        speed: Math.random() * 0.03 + 0.015
+      }));
+    }
+
+    function burstConfetti(x, y, count = 34) {
+      const colors = ['#f7c948', '#fff1b8', '#e63950', '#22c55e', '#fffaf0'];
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 6.5 + 2.5;
+        confetti.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2.5,
+          size: Math.random() * 6 + 3,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          life: 1,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.25
+        });
+      }
+    }
+
+    function drawFourPointStar(x, y, r, color, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(0, -r);
+      ctx.quadraticCurveTo(0, 0, r, 0);
+      ctx.quadraticCurveTo(0, 0, 0, r);
+      ctx.quadraticCurveTo(0, 0, -r, 0);
+      ctx.quadraticCurveTo(0, 0, 0, -r);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    let prev = 0;
+    function animateCanvas(t = 0) {
+      const k = prev ? Math.min((t - prev) / 16.67, 3) : 1; prev = t;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Nieve
+      for (const f of flakes) {
+        f.y += f.vy * k;
+        f.x += (f.vx + Math.sin((f.y + f.r * 90) / 70) * f.r * 0.12) * k;
+        if (f.y > innerHeight + 6) { f.y = -6; f.x = Math.random() * innerWidth; }
+        if (f.x > innerWidth + 6) f.x = -6;
+        if (f.x < -6) f.x = innerWidth + 6;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 250, 240, ${f.a})`;
+        ctx.fill();
+      }
+
+      // Estrellitas titilantes
+      for (const s of sparkles) {
+        s.phase += s.speed * k;
+        const alpha = (Math.sin(s.phase) + 1) / 2 * 0.85;
+        drawFourPointStar(s.x, s.y, s.size, '#fff1b8', alpha);
+      }
+
+      // Estela de Santa
+      estelas = estelas.filter(e => (e.v -= 0.014 * k) > 0);
+      for (const e of estelas) { e.y += 0.35 * k; drawFourPointStar(e.x, e.y, e.r * e.v + 1, e.r > 5.5 ? '#ffffff' : '#ffd95a', e.v); }
+      // Confeti explosivo
+      for (let i = confetti.length - 1; i >= 0; i--) {
+        const c = confetti[i];
+        c.x += c.vx * k;
+        c.y += c.vy * k;
+        c.vy += 0.14 * k;
+        c.rot += c.vrot * k;
+        c.life -= 0.018 * k;
+        if (c.life <= 0) {
+          confetti.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        ctx.rotate(c.rot);
+        ctx.globalAlpha = Math.max(c.life, 0);
+        ctx.fillStyle = c.color;
+        ctx.fillRect(-c.size / 2, -c.size / 2, c.size, c.size * 0.6);
+        ctx.restore();
+      }
+
+      requestAnimationFrame(animateCanvas);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+
+    /* =====================================================================
+       RENDERIZADO DEL CALENDARIO Y PROGRESO
+       ===================================================================== */
+    function updateProgress() {
+      const count = openedDays.length;
+      document.getElementById('progress-label').textContent = `${count} / 24 regalos abiertos ✨`;
+      document.querySelectorAll('#arbol circle').forEach((c, i) => c.classList.toggle('on', i < count));
+      document.getElementById('progress-bar').style.width = `${(count / 24) * 100}%`;
+    }
+
+    function renderCalendar() {
+      const grid = document.getElementById('gift-grid');
+      grid.innerHTML = '';
+
+      SHUFFLED_DAYS.forEach((day, index) => {
+        const theme = BOX_THEMES[index % BOX_THEMES.length];
+        const spanClass = BENTO_SPANS[day] || '';
+        const isOpened = openedDays.includes(day);
+        const unlocked = isDayUnlocked(day);
+
+        const box = document.createElement('button');
+        box.type = 'button';
+        box.className = `gift-box text-left ${spanClass} ${isOpened ? 'is-opened' : ''} ${!unlocked ? 'is-locked' : ''}`;
+        box.style.setProperty('--i', index);
+        box.style.background = theme.bg;
+        box.style.color = theme.text;
+        box.setAttribute('aria-label', `Día ${day} de diciembre`);
+
+        box.innerHTML = `
+          <div class="ribbon-v" style="background: ${theme.ribbon};"></div>
+          <div class="ribbon-h" style="background: ${theme.ribbon};"></div>
+          <svg class="ribbon-bow" viewBox="0 0 36 36">
+            <path d="M18 18 C8 6, 2 14, 10 21 C14 24, 17 20, 18 18 Z" fill="rgba(255,255,255,0.9)" />
+            <path d="M18 18 C28 6, 34 14, 26 21 C22 24, 19 20, 18 18 Z" fill="rgba(255,255,255,0.78)" />
+            <circle cx="18" cy="18" r="4.5" fill="#f7c948" stroke="rgba(0,0,0,0.18)" stroke-width="1"/>
+          </svg>
+          ${isOpened ? `<span class="absolute top-2.5 right-2.5 bg-black/50 backdrop-blur-sm text-[#fff1b8] text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full">Abierto</span>` : ''}
+          ${!unlocked ? `<span class="absolute top-2.5 right-2.5 bg-black/50 text-white text-xs px-1.5 py-0.5 rounded-full">🔒</span>` : ''}
+          <span class="gift-number">${day}</span>
+        `;
+
+        box.addEventListener('click', (e) => {
+          const rect = box.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          handleDayClick(day, box, cx, cy);
+        });
+
+        grid.appendChild(box);
+      });
+
+      document.getElementById('owner-badge').classList.toggle('hidden', !isOwnerMode);
+      updateProgress();
+    }
+
+    function handleDayClick(day, boxEl, cx, cy) {
+      if (isOwnerMode) {
+        openOwnerEditor(day);
+        return;
+      }
+
+      if (!isDayUnlocked(day)) {
+        boxEl.classList.add('animate-shake');
+        setTimeout(() => boxEl.classList.remove('animate-shake'), 380);
+        showToast(`¡Aún no! Espera al ${day} de diciembre ✨`);
+        return;
+      }
+
+      burstConfetti(cx, cy, 32);
+
+      if (!openedDays.includes(day)) {
+        openedDays.push(day);
+        localStorage.setItem(STORAGE_KEY_OPENED, JSON.stringify(openedDays));
+        renderCalendar();
+      }
+
+      openGiftModal(day);
+    }
+
+    /* =====================================================================
+       MODAL DE SORPRESA (SOBRE ROJO 3D)
+       ===================================================================== */
+    function openGiftModal(day) {
+      const gift = giftsData[day] || DEFAULT_GIFTS[day];
+      const iconMap = { text: '💌', voucher: '🎟️', photo: '📸', youtube: '🎵', tiktok: '🎬' };
+
+      document.getElementById('modal-icon').textContent = iconMap[gift.type] || '🎁';
+      document.getElementById('modal-date').textContent = `${day} DE DICIEMBRE`;
+      document.getElementById('modal-title').textContent = gift.title || `Día ${day}`;
+      const subEl = document.getElementById('modal-subtitle');
+      subEl.textContent = gift.subtitle || '';
+      subEl.classList.toggle('hidden', !gift.subtitle);
+
+      const contentEl = document.getElementById('modal-content');
+      contentEl.innerHTML = '';
+
+      if (gift.message) {
+        const p = document.createElement('p');
+        p.className = 'whitespace-pre-line';
+        p.textContent = gift.message;
+        contentEl.appendChild(p);
+      }
+
+      if (gift.type === 'voucher') {
+        const badge = document.createElement('div');
+        badge.className = 'mt-3 inline-flex items-center gap-2 bg-[#f7c948]/25 border border-dashed border-[#d4a017] text-[#7a5404] text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-xl';
+        badge.textContent = '📸 Toma captura y mándalo por WhatsApp';
+        contentEl.appendChild(badge);
+      }
+
+      if (gift.type === 'photo' && gift.media) {
+        const img = document.createElement('img');
+        img.src = gift.media;
+        img.alt = gift.title || 'Recuerdo especial';
+        img.className = 'w-full max-h-64 object-cover rounded-xl border-2 border-[#e4d2b4] shadow-md mt-2';
+        img.onerror = () => img.remove();
+        contentEl.appendChild(img);
+      }
+
+      if (gift.type === 'youtube' && gift.media) {
+        const ytId = extractYouTubeId(gift.media);
+        if (ytId) {
+          const wrap = document.createElement('div');
+          wrap.className = 'relative w-full pt-[56.25%] rounded-xl overflow-hidden shadow-md border border-[#e4d2b4] bg-black';
+          wrap.innerHTML = `<iframe class="absolute inset-0 w-full h-full" src="https://www.youtube.com/embed/${ytId}" title="YouTube" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+          contentEl.appendChild(wrap);
+        }
+        const a = document.createElement('a');
+        a.href = gift.media;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.className = 'inline-flex items-center justify-center gap-2 bg-[#c41e3a] hover:bg-[#a0162d] text-white font-bold text-sm px-5 py-2.5 rounded-full shadow transition mt-2';
+        a.textContent = '▶️ Abrir en YouTube';
+        contentEl.appendChild(a);
+      }
+
+      if (gift.type === 'tiktok' && /^https:\/\/([\w-]+\.)?tiktok\.com\/[^"<>\s]+$/.test(gift.media)) {
+        const card = document.createElement('div');
+        card.className = 'bg-[#111827] text-white rounded-xl p-4 flex flex-col items-center gap-3 shadow-lg mt-2';
+        card.innerHTML = `
+          <div class="text-2xl">🎬</div>
+          <p class="text-xs text-gray-300">Toca el botón para ver este TikTok dedicado a ti</p>
+          <a href="${gift.media}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[#fe2c55] hover:bg-[#e11d48] text-white font-bold text-sm px-5 py-2 rounded-full transition">
+            Ver en TikTok ↗
+          </a>
+        `;
+        contentEl.appendChild(card);
+      }
+
+      document.getElementById('gift-modal').classList.add('active');
+    }
+
+    function closeGiftModal() {
+      document.getElementById('gift-modal').classList.remove('active');
+      document.getElementById('modal-content').innerHTML = '';
+    }
+
+    /* =====================================================================
+       MODO DUEÑO OCULTO (5 CLICS EN PAPÁ NOEL)
+       ===================================================================== */
+    function initOwnerMode() {
+      document.getElementById('santa-secret-btn').addEventListener('click', () => {
+        santaClicks++;
+        clearTimeout(santaClickTimer);
+        if (santaClicks >= 5) {
+          santaClicks = 0;
+          if (isOwnerMode) openOwnerEditor(1);
+          else {
+            document.getElementById('password-error').classList.add('hidden');
+            document.getElementById('owner-password-input').value = '';
+            document.getElementById('password-modal').classList.add('active');
+            setTimeout(() => document.getElementById('owner-password-input').focus(), 120);
+          }
+          return;
+        }
+        santaClickTimer = setTimeout(() => { santaClicks = 0; }, 1600);
+      });
+
+      document.getElementById('cancel-password-btn').addEventListener('click', () => {
+        document.getElementById('password-modal').classList.remove('active');
+      });
+
+      document.getElementById('password-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (document.getElementById('owner-password-input').value === OWNER_PASSWORD) {
+          isOwnerMode = true;
+          document.getElementById('password-modal').classList.remove('active');
+          renderCalendar();
+          openOwnerEditor(1);
+          showToast('¡Bienvenido al Modo Dueño, Carlos! 🎅');
+        } else {
+          document.getElementById('password-error').classList.remove('hidden');
+          const c = document.getElementById('password-card');
+          c.classList.add('animate-shake');
+          setTimeout(() => c.classList.remove('animate-shake'), 380);
+        }
+      });
+
+      const daySelect = document.getElementById('edit-day');
+      for (let d = 1; d <= 24; d++) {
+        const opt = document.createElement('option');
+        opt.value = d;
+        opt.textContent = `Día ${d} de diciembre`;
+        daySelect.appendChild(opt);
+      }
+
+      const toggle = document.getElementById('unlock-all-toggle');
+      toggle.checked = unlockAllDays;
+      toggle.addEventListener('change', (e) => {
+        unlockAllDays = e.target.checked;
+        localStorage.setItem(STORAGE_KEY_UNLOCK_ALL, unlockAllDays ? 'true' : 'false');
+        renderCalendar();
+        showToast(unlockAllDays ? 'Todos los días desbloqueados' : 'Respetando fecha real de diciembre');
+      });
+
+      daySelect.addEventListener('change', () => fillEditorFields(Number(daySelect.value)));
+      document.getElementById('edit-type').addEventListener('change', updateMediaVisibility);
+
+      document.getElementById('editor-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const day = Number(daySelect.value);
+        giftsData[day] = {
+          type: document.getElementById('edit-type').value,
+          title: document.getElementById('edit-title').value.trim(),
+          subtitle: document.getElementById('edit-subtitle').value.trim(),
+          message: document.getElementById('edit-message').value.trim(),
+          media: document.getElementById('edit-media').value.trim()
+        };
+        localStorage.setItem(STORAGE_KEY_GIFTS, JSON.stringify(giftsData));
+        renderCalendar();
+        showToast(`¡Día ${day} guardado con éxito! 💾`);
+      });
+
+      document.getElementById('preview-day-btn').addEventListener('click', () => {
+        openGiftModal(Number(daySelect.value));
+      });
+
+      document.getElementById('export-json-btn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(giftsData, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'regalos-karla.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Archivo regalos-karla.json descargado');
+      });
+
+      document.getElementById('copy-json-btn').addEventListener('click', () => {
+        const ta = document.createElement('textarea');
+        ta.value = JSON.stringify(giftsData, null, 2);
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('¡JSON copiado al portapapeles! 📋');
+      });
+
+      document.getElementById('close-owner-modal').addEventListener('click', () => {
+        document.getElementById('owner-modal').classList.remove('active');
+      });
+
+      document.getElementById('logout-owner-btn').addEventListener('click', () => {
+        isOwnerMode = false;
+        document.getElementById('owner-modal').classList.remove('active');
+        renderCalendar();
+        showToast('Modo Dueño cerrado');
+      });
+    }
+
+    function openOwnerEditor(day) {
+      document.getElementById('edit-day').value = day;
+      fillEditorFields(day);
+      document.getElementById('owner-modal').classList.add('active');
+    }
+
+    function fillEditorFields(day) {
+      const g = giftsData[day] || { type: 'text', title: '', subtitle: '', message: '', media: '' };
+      document.getElementById('edit-type').value = g.type || 'text';
+      document.getElementById('edit-title').value = g.title || '';
+      document.getElementById('edit-subtitle').value = g.subtitle || '';
+      document.getElementById('edit-message').value = g.message || '';
+      document.getElementById('edit-media').value = g.media || '';
+      updateMediaVisibility();
+    }
+
+    function updateMediaVisibility() {
+      const type = document.getElementById('edit-type').value;
+      const group = document.getElementById('media-input-group');
+      const label = document.getElementById('media-label');
+      const input = document.getElementById('edit-media');
+      if (type === 'text' || type === 'voucher') {
+        group.classList.add('hidden');
+      } else {
+        group.classList.remove('hidden');
+        label.textContent = type === 'photo' ? 'URL de la foto' : type === 'youtube' ? 'Enlace de YouTube' : 'Enlace de TikTok';
+        input.placeholder = type === 'photo' ? 'https://...' : type === 'youtube' ? 'https://www.youtube.com/watch?v=...' : 'https://www.tiktok.com/...';
+      }
+    }
+
+    function fiesta() {
+      for (let i = 0; i < 6; i++) setTimeout(() => burstConfetti(innerWidth * (.15 + Math.random() * .7), innerHeight * (.15 + Math.random() * .4), 45), i * 380);
+    }
+    let estelas = [];
+    function volar(t) {
+      const el = document.getElementById('trineo'), w = el.clientWidth || 240;
+      const x = (t / 9000 % 1) * (innerWidth + w * 2) - w;
+      const y = 22 + Math.sin(t / 600) * 10;
+      el.style.transform = `translate(${x}px, ${y}px) rotate(${Math.cos(t / 600) * 4}deg)`;
+      if (x > -w && x < innerWidth) estelas.push({ x: x + 10, y: y + w * .2 + Math.random() * 18 - 9, v: 1, r: 3 + Math.random() * 5 });
+      requestAnimationFrame(volar);
+    }
+    function extras() {
+      const foto = new Image();
+      foto.onload = () => { document.getElementById('trineo').innerHTML = '<image href="santa.png" width="320" height="100"/>'; };
+      foto.src = 'santa.png';
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(volar);
+      const col = ['#ff4d6d', '#f7c948', '#4ade80', '#60a5fa'];
+      document.getElementById('luces').innerHTML = Array.from({length: 16}, (_, i) => `<i style="--c:${col[i % 4]};animation-delay:${i * .17}s"></i>`).join('');
+      const filas = [[1,48],[2,72],[3,100],[4,128],[5,155],[9,182]], tree = document.getElementById('arbol');
+      let n = 0;
+      filas.forEach(([k, y]) => { for (let j = 0; j < k; j++) {
+        const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        c.setAttribute('cx', 100 + (j - (k - 1) / 2) * 17); c.setAttribute('cy', y + (j % 2) * 5); c.setAttribute('r', 5);
+        c.style.setProperty('--c', col[n++ % 4]); tree.appendChild(c);
+      }});
+      updateProgress();
+      const grid = document.getElementById('gift-grid');
+      grid.addEventListener('pointermove', e => {
+        const b = e.target.closest('.gift-box'); if (!b) return;
+        const r = b.getBoundingClientRect();
+        b.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 18 + 'deg');
+        b.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 18 + 'deg');
+      });
+      addEventListener('pointerdown', e => { if (!e.target.closest('button,a,input,select,textarea,.modal-backdrop')) burstConfetti(e.clientX, e.clientY, 10); });
+      addEventListener('keydown', e => { if (e.key === 'Escape') { closeGiftModal(); document.querySelectorAll('.modal-backdrop.active:not(#delay-letter-view)').forEach(m => m.classList.remove('active')); } });
+      // Caja de música: Jingle Bells (melodía de dominio público)
+      const notas = [659,659,659,0,659,659,659,0,659,784,523,587,659,0,0,0];
+      let audio, timer, paso = 0;
+      const boton = document.getElementById('musica');
+      boton.addEventListener('click', () => {
+        if (timer) { clearInterval(timer); timer = null; boton.textContent = '🔇'; return; }
+        audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+        audio.resume(); boton.textContent = '🎶';
+        timer = setInterval(() => {
+          const f = notas[paso++ % notas.length]; if (!f) return;
+          const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+          o.frequency.value = f * 2; g.gain.setValueAtTime(.07, t); g.gain.exponentialRampToValueAtTime(.001, t + .6);
+          o.connect(g).connect(audio.destination); o.start(t); o.stop(t + .6);
+        }, 260);
+      });
+      // Regalos publicados en el repositorio (opcional)
+      fetch('regalos-karla.json').then(r => r.ok ? r.json() : null).then(j => {
+        if (j && !localStorage.getItem(STORAGE_KEY_GIFTS)) giftsData = { ...giftsData, ...j };
+      }).catch(() => {});
+    }
+    /* =====================================================================
+       INICIALIZACIÓN GENERAL
+       ===================================================================== */
+    document.addEventListener('DOMContentLoaded', () => {
+      initParticles();
+      animateCanvas();
+      renderCalendar();
+      initOwnerMode();
+      extras();
+
+      const door = document.getElementById('advent-door');
+      const welcomeView = document.getElementById('welcome-view');
+      const delayLetterView = document.getElementById('delay-letter-view');
+      const goToGiftsBtn = document.getElementById('go-to-gifts-btn');
+      const calendarView = document.getElementById('calendar-view');
+
+      const enterCalendar = () => {
+        if (door.classList.contains('is-open')) return;
+        const rect = door.getBoundingClientRect();
+        const bloom = document.getElementById('door-bloom-flash');
+        door.classList.add('is-open');
+        burstConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 64);
+
+        setTimeout(() => {
+          bloom.classList.add('active');
+        }, 620);
+
+        setTimeout(() => {
+          welcomeView.classList.add('opacity-0', 'scale-95');
+          bloom.classList.remove('active');
+          setTimeout(() => {
+            welcomeView.classList.add('hidden');
+            delayLetterView.classList.add('active');
+            burstConfetti(window.innerWidth / 2, window.innerHeight / 2, 46);
+          }, 720);
+        }, 2100);
+      };
+
+      goToGiftsBtn.addEventListener('click', () => {
+        const rect = goToGiftsBtn.getBoundingClientRect();
+        burstConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 36);
+        delayLetterView.classList.remove('active');
+        setTimeout(() => {
+          calendarView.classList.remove('hidden');
+          const g = document.getElementById('gift-grid');
+          g.classList.add('entra'); setTimeout(() => g.classList.remove('entra'), 2000);
+          if (new Date() >= new Date(2026, 11, 25)) { showToast('¡Feliz Navidad, Karla! 🎄'); fiesta(); }
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 320);
+      });
+
+      door.addEventListener('click', enterCalendar);
+      door.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); enterCalendar(); }
+      });
+
+      document.getElementById('close-gift-modal').addEventListener('click', closeGiftModal);
+      document.getElementById('gift-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'gift-modal') closeGiftModal();
+      });
+    });
+  </script>
+</body>
+</html>
