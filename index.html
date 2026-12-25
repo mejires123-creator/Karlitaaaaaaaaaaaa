@@ -1298,7 +1298,7 @@
     <div class="bg-[#fffaf0] text-[#1f2937] rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl border-2 border-[#f7c948] p-5 sm:p-7">
       <div class="flex items-start justify-between gap-4 border-b border-[#e4d2b4] pb-4 mb-5">
         <div>
-          <h3 class="font-serif-luxe text-3xl font-bold text-[#0b3224]">🎅 Panel de Edición (Carlos) · v10</h3>
+          <h3 class="font-serif-luxe text-3xl font-bold text-[#0b3224]">🎅 Panel de Edición (Carlos) · v11</h3>
           <p class="text-xs text-gray-600 mt-0.5">Edita los regalos de Karla. Los cambios se guardan en localStorage.</p>
         </div>
         <button id="close-owner-modal" type="button" class="text-gray-500 hover:text-gray-800 text-2xl leading-none px-2">×</button>
@@ -1357,6 +1357,7 @@
           <label for="edit-musica" class="block text-xs font-bold uppercase tracking-wider text-[#0b3224] mb-1">🎵 Música de la página (MP3, máx. 15 MB)</label>
           <input id="edit-musica" type="file" accept=".mp3,audio/mpeg" class="w-full text-sm" />
         </div>
+        <button type="button" id="cerrar-regalos" class="w-full py-3 rounded-xl font-bold text-sm bg-[#8f1530] text-white">🎁 Cerrar todos los regalos</button>
         <div id="media-input-group" class="hidden space-y-2">
           <label id="media-label" for="edit-media" class="block text-xs font-bold uppercase tracking-wider text-[#0b3224]">Enlace / URL</label>
           <input id="edit-media" type="text" placeholder="Pega el enlace aquí..." class="w-full px-3.5 py-2.5 rounded-xl border border-[#e4d2b4] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0b3224]" />
@@ -2134,6 +2135,13 @@
       }
     }
     function extras() {
+      document.getElementById('cerrar-regalos').addEventListener('click', () => {
+        if (!confirm('¿Cerrar todos los regalos en este celular?')) return;
+        openedDays = [];
+        localStorage.removeItem(STORAGE_KEY_OPENED);
+        renderCalendar(); updateProgress();
+        showToast('Regalos cerrados 🎁');
+      });
       document.getElementById('edit-musica').addEventListener('change', e => { if (e.target.files[0]) subirMusica(e.target.files[0]); e.target.value = ''; });
       const archivo = document.getElementById('edit-file');
       document.getElementById('edit-day').addEventListener('change', () => archivo.value = '');
