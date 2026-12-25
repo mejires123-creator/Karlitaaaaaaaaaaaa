@@ -843,6 +843,7 @@
   #welcome-view{transition:opacity .7s ease,transform .7s ease}
   .modal-backdrop{backdrop-filter:none}
   #trineo{filter:none;will-change:transform;width:min(290px,72vw)}
+  #gift-modal{z-index:60}
   </style>
 </head>
 <body class="relative">
@@ -1245,7 +1246,7 @@
     <div class="bg-[#fffaf0] text-[#1f2937] rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl border-2 border-[#f7c948] p-5 sm:p-7">
       <div class="flex items-start justify-between gap-4 border-b border-[#e4d2b4] pb-4 mb-5">
         <div>
-          <h3 class="font-serif-luxe text-3xl font-bold text-[#0b3224]">🎅 Panel de Edición (Carlos)</h3>
+          <h3 class="font-serif-luxe text-3xl font-bold text-[#0b3224]">🎅 Panel de Edición (Carlos) · v5</h3>
           <p class="text-xs text-gray-600 mt-0.5">Edita los regalos de Karla. Los cambios se guardan en localStorage.</p>
         </div>
         <button id="close-owner-modal" type="button" class="text-gray-500 hover:text-gray-800 text-2xl leading-none px-2">×</button>
@@ -1296,6 +1297,10 @@
           <textarea id="edit-message" rows="3" placeholder="Escribe una dedicatoria linda para Karla..." class="w-full px-3.5 py-2.5 rounded-xl border border-[#e4d2b4] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0b3224]"></textarea>
         </div>
 
+        <div>
+          <label for="edit-file" class="block text-xs font-bold uppercase tracking-wider text-[#0b3224] mb-1">📷 Subir foto de la galería</label>
+          <input id="edit-file" type="file" accept="image/*" class="w-full text-sm" />
+        </div>
         <div id="media-input-group" class="hidden space-y-2">
           <label id="media-label" for="edit-media" class="block text-xs font-bold uppercase tracking-wider text-[#0b3224]">Enlace / URL</label>
           <input id="edit-media" type="text" placeholder="Pega el enlace aquí..." class="w-full px-3.5 py-2.5 rounded-xl border border-[#e4d2b4] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0b3224]" />
@@ -1925,7 +1930,7 @@
         };
         localStorage.setItem(STORAGE_KEY_GIFTS, JSON.stringify(giftsData));
         renderCalendar();
-        showToast(`¡Día ${day} guardado con éxito! 💾`);
+        publicar(day);
       });
 
       document.getElementById('preview-day-btn').addEventListener('click', () => {
@@ -2007,7 +2012,51 @@
       if (x > -w && x < innerWidth) estelas.push({ x: x + 10, y: y + w * .2 + Math.random() * 18 - 9, v: 1, r: 3 + Math.random() * 5 });
       requestAnimationFrame(volar);
     }
+    // Guarda los regalos en el repositorio de GitHub (cada guardado queda en el historial)
+    async function publicar(day) {
+      localStorage.setItem('karla_pendiente', '1');
+      const owner = location.hostname.split('.')[0], repo = location.pathname.split('/')[1];
+      if (!location.hostname.endsWith('.github.io') || !repo) return showToast('Guardado solo en este equipo');
+      const token = localStorage.getItem('gh_token') || (prompt('Pega tu token de GitHub (solo la primera vez)') || '').trim();
+      if (!token) return showToast('Guardado solo en este equipo');
+      const url = `https://api.github.com/repos/${owner}/${repo}/contents/regalos-karla.json`;
+      const headers = { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' };
+      showToast('Publicando…');
+      try {
+        const actual = await fetch(url, { headers, cache: 'no-store' });
+        if (!actual.ok && actual.status !== 404) throw actual.status;
+        const sha = actual.ok ? (await actual.json()).sha : undefined;
+        const bytes = new TextEncoder().encode(JSON.stringify(giftsData, null, 2));
+        const content = btoa(Array.from(bytes, b => String.fromCharCode(b)).join(''));
+        const r = await fetch(url, { method: 'PUT', headers, body: JSON.stringify({ message: `Actualiza día ${day}`, content, sha }) });
+        if (!r.ok) throw r.status;
+        localStorage.setItem('gh_token', token);
+        localStorage.removeItem('karla_pendiente');
+        showToast(`Día ${day} publicado. Se verá en unos minutos ✅`);
+      } catch (e) {
+        localStorage.removeItem('gh_token');
+        showToast('No se pudo publicar. Revisa el token e inténtalo de nuevo');
+      }
+    }
     function extras() {
+      const archivo = document.getElementById('edit-file');
+      document.getElementById('edit-day').addEventListener('change', () => archivo.value = '');
+      archivo.addEventListener('change', () => {
+        const f = archivo.files[0]; if (!f) return;
+        const foto = new Image(), url = URL.createObjectURL(f);
+        foto.onload = () => {
+          const k = Math.min(1, 800 / Math.max(foto.width, foto.height)), c = document.createElement('canvas');
+          c.width = foto.width * k; c.height = foto.height * k;
+          c.getContext('2d').drawImage(foto, 0, 0, c.width, c.height);
+          document.getElementById('edit-type').value = 'photo';
+          updateMediaVisibility();
+          document.getElementById('edit-media').value = c.toDataURL('image/jpeg', 0.75);
+          URL.revokeObjectURL(url);
+          showToast('Foto lista. Toca Guardar 📸');
+        };
+        foto.onerror = () => showToast('No se pudo leer esa foto');
+        foto.src = url;
+      });
       const foto = new Image();
       foto.onload = () => { document.getElementById('trineo').innerHTML = '<image href="santa.png" width="320" height="100"/>'; };
       foto.src = 'santa.png';
@@ -2047,8 +2096,8 @@
         }, 260);
       });
       // Regalos publicados en el repositorio (opcional)
-      fetch('regalos-karla.json').then(r => r.ok ? r.json() : null).then(j => {
-        if (j && !localStorage.getItem(STORAGE_KEY_GIFTS)) giftsData = { ...giftsData, ...j };
+      fetch('regalos-karla.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).then(j => {
+        if (j && !localStorage.getItem('karla_pendiente')) giftsData = { ...giftsData, ...j };
       }).catch(() => {});
     }
     /* =====================================================================
