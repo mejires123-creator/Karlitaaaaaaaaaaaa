@@ -844,6 +844,7 @@
   .modal-backdrop{backdrop-filter:none}
   #trineo{filter:none;will-change:transform;width:min(290px,72vw)}
   #gift-modal{z-index:60}
+  footer{padding-bottom:90px!important}
   </style>
 </head>
 <body class="relative">
@@ -1246,7 +1247,7 @@
     <div class="bg-[#fffaf0] text-[#1f2937] rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl border-2 border-[#f7c948] p-5 sm:p-7">
       <div class="flex items-start justify-between gap-4 border-b border-[#e4d2b4] pb-4 mb-5">
         <div>
-          <h3 class="font-serif-luxe text-3xl font-bold text-[#0b3224]">🎅 Panel de Edición (Carlos) · v5</h3>
+          <h3 class="font-serif-luxe text-3xl font-bold text-[#0b3224]">🎅 Panel de Edición (Carlos) · v6</h3>
           <p class="text-xs text-gray-600 mt-0.5">Edita los regalos de Karla. Los cambios se guardan en localStorage.</p>
         </div>
         <button id="close-owner-modal" type="button" class="text-gray-500 hover:text-gray-800 text-2xl leading-none px-2">×</button>
@@ -1300,6 +1301,10 @@
         <div>
           <label for="edit-file" class="block text-xs font-bold uppercase tracking-wider text-[#0b3224] mb-1">📷 Subir foto de la galería</label>
           <input id="edit-file" type="file" accept="image/*" class="w-full text-sm" />
+        </div>
+        <div>
+          <label for="edit-musica" class="block text-xs font-bold uppercase tracking-wider text-[#0b3224] mb-1">🎵 Música de la página (MP3, máx. 8 MB)</label>
+          <input id="edit-musica" type="file" accept=".mp3,audio/mpeg" class="w-full text-sm" />
         </div>
         <div id="media-input-group" class="hidden space-y-2">
           <label id="media-label" for="edit-media" class="block text-xs font-bold uppercase tracking-wider text-[#0b3224]">Enlace / URL</label>
@@ -2038,7 +2043,32 @@
         showToast('No se pudo publicar. Revisa el token e inténtalo de nuevo');
       }
     }
+    async function subirMusica(f) {
+      const owner = location.hostname.split('.')[0], repo = location.pathname.split('/')[1];
+      if (!location.hostname.endsWith('.github.io') || !repo) return showToast('Solo funciona en la página publicada');
+      if (!/\.mp3$/i.test(f.name) && f.type !== 'audio/mpeg') return showToast('El archivo debe ser MP3');
+      if (f.size > 8 * 1024 * 1024) return showToast('La canción pesa más de 8 MB');
+      const token = localStorage.getItem('gh_token') || (prompt('Pega tu token de GitHub') || '').trim();
+      if (!token) return showToast('Falta el token');
+      const url = `https://api.github.com/repos/${owner}/${repo}/contents/musica.mp3`;
+      const headers = { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' };
+      showToast('Subiendo música, espera…');
+      try {
+        const content = await new Promise((ok, mal) => { const l = new FileReader(); l.onload = () => ok(l.result.split(',')[1]); l.onerror = mal; l.readAsDataURL(f); });
+        const actual = await fetch(url, { headers, cache: 'no-store' });
+        if (!actual.ok && actual.status !== 404) throw actual.status;
+        const sha = actual.ok ? (await actual.json()).sha : undefined;
+        const r = await fetch(url, { method: 'PUT', headers, body: JSON.stringify({ message: 'Actualiza música', content, sha }) });
+        if (!r.ok) throw r.status;
+        localStorage.setItem('gh_token', token);
+        showToast('Música publicada. Recarga en unos minutos 🎵');
+      } catch (e) {
+        localStorage.removeItem('gh_token');
+        showToast('No se pudo subir la música. Revisa el token');
+      }
+    }
     function extras() {
+      document.getElementById('edit-musica').addEventListener('change', e => { if (e.target.files[0]) subirMusica(e.target.files[0]); e.target.value = ''; });
       const archivo = document.getElementById('edit-file');
       document.getElementById('edit-day').addEventListener('change', () => archivo.value = '');
       archivo.addEventListener('change', () => {
@@ -2084,7 +2114,11 @@
       const notas = [659,659,659,0,659,659,659,0,659,784,523,587,659,0,0,0];
       let audio, timer, paso = 0;
       const boton = document.getElementById('musica');
-      boton.addEventListener('click', () => {
+      const tema = new Audio('musica.mp3?t=' + Date.now());
+      tema.loop = true;
+      boton.addEventListener('click', async () => {
+        if (!tema.paused) { tema.pause(); boton.textContent = '🔇'; return; }
+        if (!timer) { try { await tema.play(); boton.textContent = '🎶'; return; } catch (e) {} }
         if (timer) { clearInterval(timer); timer = null; boton.textContent = '🔇'; return; }
         audio = audio || new (window.AudioContext || window.webkitAudioContext)();
         audio.resume(); boton.textContent = '🎶';
